@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
 </head>
 <body>
   <div class="app-shell">
@@ -51,12 +51,17 @@
           <span>SURPRISE MIX</span>
         </button>
 
+        <button id="btn-export-wav" class="btn btn-wav" title="Render &amp; download a seamless 2-bar lossless WAV loop">
+          <span class="btn-icon">&#11015;</span>
+          <span id="wav-label">EXPORT WAV</span>
+        </button>
+
         <button id="btn-clear" class="btn btn-ghost" title="Clear all 5 stage bots">
           <span>CLEAR</span>
         </button>
 
         <button id="btn-share" class="btn btn-ghost" title="Copy shareable mix URL">
-          <span>SHARE MIX</span>
+          <span>SHARE</span>
         </button>
 
         <div class="header-rarity-pill" id="header-rarity-pill" title="Live collective mix rarity">
@@ -66,13 +71,34 @@
       </div>
     </header>
 
+    <!-- VIBE & ONE-CLICK PRESETS DECK -->
+    <div class="deck-bar" aria-label="Musical Vibe and Showcase Presets">
+      <div class="deck-group">
+        <span class="deck-label">SCALE / VIBE</span>
+        <div class="vibe-pills" id="vibe-pills" role="group" aria-label="Scale and Vibe selector">
+          <button class="pill-btn active" data-vibe="dark-arcade" title="Dark Arcade — C Minor">DARK ARCADE <span class="pill-sub">C MIN</span></button>
+          <button class="pill-btn" data-vibe="diner-funk" title="Diner Funk — F Dorian">DINER FUNK <span class="pill-sub">F DOR</span></button>
+          <button class="pill-btn" data-vibe="hyperglitch" title="404 Hyperglitch — D Phrygian">404 HYPERGLITCH <span class="pill-sub">D PHR</span></button>
+        </div>
+      </div>
+
+      <div class="deck-group">
+        <span class="deck-label">PRESET MIXES</span>
+        <div class="preset-pills" id="preset-pills" role="group" aria-label="One-click preset mixes">
+          <button class="preset-btn" data-preset="crypt-boss">&#128128; CRYPT BOSS</button>
+          <button class="preset-btn" data-preset="toasty-bros">&#127918; TOASTY BROS 1-1</button>
+          <button class="preset-btn" data-preset="dead-signal">&#9889; DEAD SIGNAL 404</button>
+        </div>
+      </div>
+    </div>
+
     <!-- MAIN STAGE -->
     <main class="stage-card" id="stage-card">
       <canvas id="eq-canvas" class="eq-canvas" aria-hidden="true"></canvas>
 
       <div class="stage-hud-top">
         <div class="step-strip" id="step-strip" aria-label="16-step beat clock"></div>
-        <div class="stage-status" id="stage-status">READY &middot; DROP A TRAIT OR HIT SURPRISE MIX</div>
+        <div class="stage-status" id="stage-status">READY &middot; DROP A TRAIT OR PICK A PRESET</div>
       </div>
 
       <div class="stage-floor-glow" aria-hidden="true"></div>
@@ -94,12 +120,12 @@
         <div class="intro-copy">
           <div class="intro-title">DRAG &amp; DROP</div>
           <div class="intro-sub">OR CLICK TRAITS</div>
-          <div class="intro-hint">15 LIVE SYNTH LOOPS</div>
+          <div class="intro-hint">25 LIVE SYNTH LOOPS</div>
         </div>
       </div>
 
       <div class="trait-categories" id="trait-categories">
-        <!-- 5 categories x 3 glowing circular traits rendered by app.js -->
+        <!-- 5 categories x 5 glowing circular traits rendered by app.js -->
       </div>
 
       <div class="rarity-panel" id="rarity-panel">
@@ -116,10 +142,10 @@
           </div>
           <div class="rarity-divider"></div>
           <div class="rarity-readout">
-            <div class="rarity-label">TOAST MIX</div>
+            <div class="rarity-label">LIVE CROWD RARITY</div>
             <div class="rarity-pct-row">
               <span class="rarity-pct" id="rarity-pct">--.-%</span>
-              <span class="rarity-word">RARITY</span>
+              <span class="rarity-word">RARE</span>
             </div>
           </div>
         </div>
@@ -130,12 +156,48 @@
         <div class="rarity-meter-track">
           <div class="rarity-meter-fill" id="rarity-meter-fill"></div>
         </div>
+
+        <form class="drop-wall-form" id="drop-wall-form">
+          <input
+            id="mix-title-input"
+            class="mix-title-input"
+            type="text"
+            maxlength="28"
+            placeholder="Name your beat (optional)"
+            aria-label="Mix title"
+          />
+          <button type="submit" id="btn-drop-wall" class="btn btn-drop-wall">
+            &#128293; DROP TO WALL
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PLAYABLE LIVE MIX WALL -->
+    <section class="wall-section" id="wall-section" aria-label="Live Playable Mix Wall">
+      <div class="wall-header">
+        <div class="wall-title-wrap">
+          <h2 class="wall-title"><span class="fbm-accent">LIVE</span> MIX WALL</h2>
+          <span class="wall-count-badge" id="wall-count-badge">6 MIXES</span>
+          <span class="wall-source-badge" id="wall-source-badge">CONNECTING...</span>
+        </div>
+        <div class="wall-controls">
+          <div class="wall-sort-group" role="group" aria-label="Sort mixes">
+            <button class="sort-btn active" data-sort="latest">LATEST</button>
+            <button class="sort-btn" data-sort="rarest">RAREST</button>
+          </div>
+          <button id="btn-wall-refresh" class="btn btn-ghost btn-sm" title="Refresh live wall">&#8635; REFRESH</button>
+        </div>
+      </div>
+
+      <div class="wall-grid" id="wall-grid">
+        <!-- Playable wall cards rendered by app.js -->
       </div>
     </section>
   </div>
 
   <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=2"></script>
 </body>
 </html>

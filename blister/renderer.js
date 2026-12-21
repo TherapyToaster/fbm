@@ -112,6 +112,74 @@
       pattern: "uv",
       swatch: "linear-gradient(135deg, #1d0a36 40%, #c4ff00 40%, #c4ff00 70%, #ff2aa8 70%)",
     },
+    "toasty-crypt": {
+      name: "Toasty Crypt",
+      code: "#CRYP71",
+      bgTop: "#1a1423",
+      bgBot: "#08060c",
+      primary: "#F5C451",
+      primaryDark: "#A8741A",
+      secondary: "#9C6BFF",
+      accent: "#FFE48A",
+      textDark: "#100a18",
+      stickerBg: "#F5C451",
+      stickerText: "#100a18",
+      warnBorder: "#F5C451",
+      warnText: "#FFE48A",
+      pattern: "crypt",
+      swatch: "linear-gradient(135deg, #1b1426 42%, #9c6bff 42%, #9c6bff 64%, #f5c451 64%)",
+    },
+    "world-1-1": {
+      name: "World 1-1",
+      code: "#WLD1-1",
+      bgTop: "#2c82f0",
+      bgBot: "#123b8c",
+      primary: "#FFD400",
+      primaryDark: "#D97700",
+      secondary: "#FF5E3A",
+      accent: "#FFF3A1",
+      textDark: "#0c1d42",
+      stickerBg: "#FF5E3A",
+      stickerText: "#FFFFFF",
+      warnBorder: "#FFD400",
+      warnText: "#FFF3A1",
+      pattern: "world11",
+      swatch: "linear-gradient(135deg, #2c82f0 42%, #ffd400 42%, #ffd400 70%, #d85a2b 70%)",
+    },
+    "chrome-holo": {
+      name: "Chrome Holo",
+      code: "#CHRM99",
+      bgTop: "#333c4d",
+      bgBot: "#131720",
+      primary: "#E8F6FF",
+      primaryDark: "#7FA6C7",
+      secondary: "#00E5FF",
+      accent: "#FF5CE1",
+      textDark: "#0a0e16",
+      stickerBg: "#00E5FF",
+      stickerText: "#091018",
+      warnBorder: "#FF5CE1",
+      warnText: "#E8F6FF",
+      pattern: "chromeholo",
+      swatch: "linear-gradient(135deg, #2a3240 20%, #d8ecff 45%, #00e5ff 70%, #ff5ce1 100%)",
+    },
+    "neon-receipt": {
+      name: "Neon Receipt",
+      code: "#RCPT00",
+      bgTop: "#0e0c14",
+      bgBot: "#040306",
+      primary: "#FF2A9D",
+      primaryDark: "#B50068",
+      secondary: "#FFD400",
+      accent: "#00F0FF",
+      textDark: "#09040b",
+      stickerBg: "#FF2A9D",
+      stickerText: "#FFFFFF",
+      warnBorder: "#FFD400",
+      warnText: "#FF2A9D",
+      pattern: "receipt",
+      swatch: "linear-gradient(135deg, #09080e 42%, #ff2a9d 42%, #ff2a9d 72%, #ffd400 72%)",
+    },
   };
 
   // Cached procedural grain & cardboard wear textures
@@ -348,6 +416,157 @@
         ctx.lineTo(CARD.x + CARD.w - 220, y);
         ctx.stroke();
       }
+      ctx.restore();
+    } else if (theme.pattern === "crypt") {
+      // Dark dungeon stone masonry bricks + gold skull crests
+      ctx.save();
+      const bh = 38, bw = 84;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.055)";
+      ctx.lineWidth = 2;
+      for (let row = 0; row * bh < CARD.h; row++) {
+        const y = CARD.y + row * bh;
+        const offset = (row % 2) * (bw / 2);
+        for (let col = -1; col * bw < CARD.w + bw; col++) {
+          const x = CARD.x + col * bw + offset;
+          ctx.fillStyle = ((row + col) % 3 === 0) ? "rgba(255,255,255,0.025)" : "rgba(0,0,0,0.16)";
+          ctx.fillRect(x + 2, y + 2, bw - 4, bh - 4);
+          ctx.strokeRect(x + 1, y + 1, bw - 2, bh - 2);
+        }
+      }
+      // Subtle gold skull-crest medallions along left & right dungeon pillars
+      ctx.strokeStyle = "rgba(245, 196, 81, 0.28)";
+      ctx.fillStyle = "rgba(245, 196, 81, 0.14)";
+      ctx.lineWidth = 2;
+      [CARD.x + 42, CARD.x + CARD.w - 42].forEach((cx) => {
+        for (let cy = CARD.y + 320; cy <= CARD.y + 920; cy += 120) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          // Tiny skull silhouette inside crest
+          ctx.fillStyle = "rgba(245, 196, 81, 0.42)";
+          ctx.beginPath();
+          ctx.arc(cx, cy - 2, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(cx - 4.5, cy + 3, 9, 5);
+          ctx.fillStyle = "#120c1a";
+          ctx.fillRect(cx - 4, cy - 4, 2.5, 2.5);
+          ctx.fillRect(cx + 1.5, cy - 4, 2.5, 2.5);
+          ctx.fillStyle = "rgba(245, 196, 81, 0.14)";
+        }
+      });
+      ctx.restore();
+    } else if (theme.pattern === "world11") {
+      // Vibrant retro blue sky with blocky pixel clouds + terracotta pixel brick border + yellow '?' blocks
+      ctx.save();
+      // Pixel clouds in upper backdrop
+      ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
+      const clouds = [
+        [CARD.x + 110, CARD.y + 110, 14],
+        [CARD.x + 610, CARD.y + 95, 12],
+        [CARD.x + 360, CARD.y + 230, 10],
+      ];
+      clouds.forEach(([cx, cy, s]) => {
+        ctx.fillRect(cx, cy, s * 6, s * 2);
+        ctx.fillRect(cx + s, cy - s, s * 4, s);
+        ctx.fillRect(cx + s * 2, cy - s * 1.6, s * 2, s);
+      });
+      // Left & right retro pixel brick columns
+      const bSize = 26;
+      for (let y = CARD.y + 240; y < CARD.y + CARD.h - 130; y += bSize) {
+        [CARD.x + 14, CARD.x + CARD.w - 14 - bSize * 2].forEach((bx) => {
+          for (let c = 0; c < 2; c++) {
+            const x = bx + c * bSize;
+            ctx.fillStyle = "#c85224";
+            ctx.fillRect(x + 1, y + 1, bSize - 2, bSize - 2);
+            ctx.fillStyle = "#f28c52";
+            ctx.fillRect(x + 2, y + 2, bSize - 4, 3);
+            ctx.fillStyle = "#6e250b";
+            ctx.fillRect(x + 2, y + bSize - 4, bSize - 4, 3);
+          }
+        });
+      }
+      // Yellow '?' question blocks flanking header & bottom corners
+      const qBlocks = [
+        [CARD.x + 24, CARD.y + 188],
+        [CARD.x + CARD.w - 64, CARD.y + 188],
+        [CARD.x + 24, CARD.y + 986],
+        [CARD.x + CARD.w - 64, CARD.y + 986],
+      ];
+      qBlocks.forEach(([qx, qy]) => {
+        ctx.fillStyle = "#FFD400";
+        ctx.fillRect(qx, qy, 40, 40);
+        ctx.strokeStyle = "#8C4A00";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(qx + 1.5, qy + 1.5, 37, 37);
+        // Corner rivets
+        ctx.fillStyle = "#8C4A00";
+        ctx.fillRect(qx + 5, qy + 5, 3, 3);
+        ctx.fillRect(qx + 32, qy + 5, 3, 3);
+        ctx.fillRect(qx + 5, qy + 32, 3, 3);
+        ctx.fillRect(qx + 32, qy + 32, 3, 3);
+        ctx.font = '900 24px "Anton", sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#FFF7CC";
+        ctx.fillText("?", qx + 20, qy + 22);
+      });
+      ctx.restore();
+    } else if (theme.pattern === "chromeholo") {
+      // Brushed metallic silver hairline grain + prismatic cyan/magenta diagonal sheen
+      ctx.save();
+      for (let sy = CARD.y; sy < CARD.y + CARD.h; sy += 3) {
+        ctx.fillStyle = sy % 6 === 0 ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.06)";
+        ctx.fillRect(CARD.x, sy, CARD.w, 1.5);
+      }
+      const prism = ctx.createLinearGradient(CARD.x, CARD.y, CARD.x + CARD.w, CARD.y + CARD.h);
+      prism.addColorStop(0.0, "rgba(0, 229, 255, 0.22)");
+      prism.addColorStop(0.28, "rgba(255, 92, 225, 0.18)");
+      prism.addColorStop(0.52, "rgba(255, 255, 255, 0.20)");
+      prism.addColorStop(0.75, "rgba(0, 229, 255, 0.22)");
+      prism.addColorStop(1.0, "rgba(255, 212, 0, 0.16)");
+      ctx.fillStyle = prism;
+      ctx.fillRect(CARD.x, CARD.y, CARD.w, CARD.h);
+      // Sharp diagonal specular foil slashes
+      ctx.fillStyle = "rgba(255, 255, 255, 0.10)";
+      for (let i = -1; i < 4; i++) {
+        const sx = CARD.x + i * 260;
+        ctx.beginPath();
+        ctx.moveTo(sx, CARD.y);
+        ctx.lineTo(sx + 75, CARD.y);
+        ctx.lineTo(sx - 180, CARD.y + CARD.h);
+        ctx.lineTo(sx - 255, CARD.y + CARD.h);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    } else if (theme.pattern === "receipt") {
+      // Griftelato-inspired black thermal receipt with asterisk dividers + hot pink/yellow ink
+      ctx.save();
+      ctx.font = '700 13px "JetBrains Mono", monospace';
+      ctx.textAlign = "center";
+      ctx.fillStyle = "rgba(255, 42, 157, 0.24)";
+      const stars = "* ".repeat(36).trim();
+      for (let sy = CARD.y + 84; sy < CARD.y + CARD.h - 40; sy += 96) {
+        ctx.fillText(stars, CARD.x + CARD.w / 2, sy);
+      }
+      // Subtle monospace thermal receipt edge codes on left & right margins
+      ctx.fillStyle = "rgba(255, 212, 0, 0.28)";
+      ctx.font = '700 11px "JetBrains Mono", monospace';
+      ctx.textAlign = "left";
+      const rows = ["QTY 01", "$0.00", "FREE", "MINT:NO", "TAX 0%", "TOTAL 0"];
+      rows.forEach((lbl, i) => {
+        const y = CARD.y + 340 + i * 105;
+        ctx.fillText(lbl, CARD.x + 18, y);
+        ctx.fillText(lbl, CARD.x + CARD.w - 68, y + 36);
+      });
+      // Dashed receipt frame line
+      ctx.setLineDash([8, 6]);
+      ctx.strokeStyle = "rgba(255, 42, 157, 0.45)";
+      ctx.lineWidth = 2;
+      roundRectPath(ctx, CARD.x + 16, CARD.y + 16, CARD.w - 32, CARD.h - 32, 32);
+      ctx.stroke();
+      ctx.setLineDash([]);
       ctx.restore();
     }
 
@@ -935,8 +1154,15 @@
     ensureTextures();
     const ctx = canvas.getContext("2d");
     const theme = THEMES[state.theme] || THEMES["arcade-noir"];
+    const cw = canvas.width || 900;
+    const ch = canvas.height || 1200;
 
-    ctx.clearRect(0, 0, 900, 1200);
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cw, ch);
+    if (cw !== 900 || ch !== 1200) {
+      ctx.scale(cw / 900, ch / 1200);
+    }
 
     // 1. Studio dark vignette backdrop (so exported PNG looks like collector studio photography)
     const studioBg = ctx.createRadialGradient(450, 520, 80, 450, 600, 760);
@@ -1029,6 +1255,7 @@
     ctx.lineWidth = 2.2;
     ctx.strokeStyle = "rgba(255, 248, 230, 0.22)";
     ctx.stroke();
+    ctx.restore();
     ctx.restore();
   }
 

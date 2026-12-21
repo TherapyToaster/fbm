@@ -645,3 +645,293 @@ html, body {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* v2 Expanded Grids, Publish CTA & Live Collector Wall */
+.count-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 212, 0, 0.14);
+  border: 1px solid rgba(255, 212, 0, 0.35);
+  color: var(--yellow);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.figures-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.accessories-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.btn-publish {
+  background: linear-gradient(135deg, #00e5ff 0%, #00a8ff 100%);
+  color: #06101c;
+  border: 1px solid rgba(0, 229, 255, 0.65);
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.25);
+}
+
+.btn-publish:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.42);
+}
+
+.btn-publish:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.btn-sm {
+  padding: 8px 13px;
+  font-size: 12px;
+}
+
+.wall-section {
+  margin-top: 28px;
+  padding: 20px;
+  background: rgba(14, 18, 29, 0.86);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+}
+
+.wall-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.wall-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wall-live-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #00e676;
+  box-shadow: 0 0 12px rgba(0, 230, 118, 0.85);
+  flex-shrink: 0;
+}
+
+.wall-live-dot.local {
+  background: var(--yellow);
+  box-shadow: 0 0 12px rgba(255, 212, 0, 0.75);
+}
+
+.wall-title-group h2 {
+  margin: 0;
+  font-family: "Anton", sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.wall-sub {
+  margin: 2px 0 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+.wall-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wall-tabs {
+  display: inline-flex;
+  background: #0a0e18;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 4px;
+}
+
+.wall-tab {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  padding: 6px 14px;
+  border-radius: 7px;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.wall-tab.active {
+  background: var(--yellow);
+  color: #080b12;
+}
+
+.wall-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 16px;
+}
+
+.wall-card {
+  background: #0b0f1a;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.wall-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hi);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+}
+
+.wall-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #06080f;
+}
+
+.wall-thumb-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wall-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wall-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.wall-card-name {
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wall-card-time {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.wall-card-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wall-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.wall-rarity-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 212, 0, 0.12);
+  border: 1px solid rgba(255, 212, 0, 0.35);
+  color: var(--yellow);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wall-rarity-badge.grail {
+  background: rgba(255, 42, 133, 0.16);
+  border-color: rgba(255, 42, 133, 0.55);
+  color: #ff7ac0;
+}
+
+.wall-rarity-badge.golden {
+  background: rgba(255, 212, 0, 0.16);
+  border-color: rgba(255, 212, 0, 0.55);
+  color: var(--yellow);
+}
+
+.wall-rarity-badge.rare {
+  background: rgba(0, 229, 255, 0.14);
+  border-color: rgba(0, 229, 255, 0.45);
+  color: var(--cyan);
+}
+
+.wall-remix-btn {
+  background: #141c2e;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.wall-remix-btn:hover {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #080b12;
+}
+
+@media (max-width: 640px) {
+  .figures-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .accessories-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .wall-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}

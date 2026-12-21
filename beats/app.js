@@ -1,7 +1,9 @@
-import { ToasterAudioEngine } from "./audio-engine.js";
+import { ToasterAudioEngine, VIBES } from "./audio-engine.js";
+
+const API_URL = "https://tt-fbm-toast-d3fc.vercel.app/api/beats";
 
 // =========================================================================
-// CATEGORY & 15 SOUND TRAIT CATALOG
+// CATEGORY & 25 SOUND TRAIT CATALOG (5 Categories x 5 Loops)
 // =========================================================================
 const CATEGORIES = [
   {
@@ -49,34 +51,130 @@ const CATEGORIES = [
 const CAT_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
 
 const TRAITS = [
-  // DRUMS
-  { id: "drums-crispy", cat: "drums", name: "Crispy Kick/Snare", short: "Crispy Kick", crowdPct: 38.4, icon: "drum1" },
-  { id: "drums-arcade", cat: "drums", name: "Arcade Breakbeat", short: "Arcade Break", crowdPct: 24.1, icon: "drum2" },
-  { id: "drums-808", cat: "drums", name: "808 Burnt Trap", short: "808 Trap", crowdPct: 16.5, icon: "drum3" },
+  // DRUMS (5)
+  { id: "drums-crispy", cat: "drums", name: "Crispy Kick/Snare", short: "Crispy Kick", crowdPct: 34.0, icon: "drum1" },
+  { id: "drums-arcade", cat: "drums", name: "Arcade Breakbeat", short: "Arcade Break", crowdPct: 24.5, icon: "drum2" },
+  { id: "drums-808", cat: "drums", name: "808 Burnt Trap", short: "808 Trap", crowdPct: 19.2, icon: "drum3" },
+  { id: "drums-diner", cat: "drums", name: "Diner Clap Groove", short: "Diner Clap", crowdPct: 14.0, icon: "drum4" },
+  { id: "drums-crypt", cat: "drums", name: "Crypt Boss Tom March", short: "Crypt Toms", crowdPct: 11.5, icon: "drum5" },
 
-  // BASS
-  { id: "bass-sub", cat: "bass", name: "Sub Toaster Pulse", short: "Sub Pulse", crowdPct: 34.2, icon: "bass1" },
-  { id: "bass-acid", cat: "bass", name: "Funky Acid Slap", short: "Acid Slap", crowdPct: 19.6, icon: "bass2" },
-  { id: "bass-cyber", cat: "bass", name: "Cybertruck Growl", short: "Cyber Growl", crowdPct: 11.8, icon: "bass3" },
+  // BASS (5)
+  { id: "bass-sub", cat: "bass", name: "Sub Toaster Pulse", short: "Sub Pulse", crowdPct: 31.2, icon: "bass1" },
+  { id: "bass-acid", cat: "bass", name: "Funky Acid Slap", short: "Acid Slap", crowdPct: 21.0, icon: "bass2" },
+  { id: "bass-cyber", cat: "bass", name: "Cybertruck Growl", short: "Cyber Growl", crowdPct: 16.4, icon: "bass3" },
+  { id: "bass-8bit", cat: "bass", name: "World 1-1 8-Bit Bass", short: "8-Bit Bass", crowdPct: 13.8, icon: "bass4" },
+  { id: "bass-reese", cat: "bass", name: "Pyrite Reese Sub", short: "Pyrite Reese", crowdPct: 10.6, icon: "bass5" },
 
-  // SYNTH
-  { id: "synth-arp", cat: "synth", name: "Neon Arpeggio", short: "Neon Arp", crowdPct: 31.5, icon: "synth1" },
-  { id: "synth-diner", cat: "synth", name: "Retro Diner Chords", short: "Diner Chords", crowdPct: 22.8, icon: "synth2" },
-  { id: "synth-pyrite", cat: "synth", name: "Pyrite Bell Lead", short: "Pyrite Bell", crowdPct: 9.4, icon: "synth3" },
+  // SYNTH (5)
+  { id: "synth-arp", cat: "synth", name: "Neon Arpeggio", short: "Neon Arp", crowdPct: 29.5, icon: "synth1" },
+  { id: "synth-diner", cat: "synth", name: "Retro Diner Chords", short: "Diner Chords", crowdPct: 22.4, icon: "synth2" },
+  { id: "synth-pyrite", cat: "synth", name: "Pyrite Bell Lead", short: "Pyrite Bell", crowdPct: 13.2, icon: "synth3" },
+  { id: "synth-organ", cat: "synth", name: "Crypt Gothic Organ", short: "Crypt Organ", crowdPct: 10.8, icon: "synth4" },
+  { id: "synth-chiptune", cat: "synth", name: "Toasty Bros Chiptune", short: "8-Bit Lead", crowdPct: 15.1, icon: "synth5" },
 
-  // GLITCH
-  { id: "glitch-404", cat: "glitch", name: "404 Stutter FX", short: "404 Stutter", crowdPct: 21.0, icon: "glitch1" },
-  { id: "glitch-bitcrush", cat: "glitch", name: "Dead Signal Bitcrush", short: "Bitcrush", crowdPct: 13.7, icon: "glitch2" },
-  { id: "glitch-pop", cat: "glitch", name: "Toast Pop Percussion", short: "Toast Pop", crowdPct: 8.9, icon: "glitch3" },
+  // GLITCH (5)
+  { id: "glitch-404", cat: "glitch", name: "404 Stutter FX", short: "404 Stutter", crowdPct: 21.8, icon: "glitch1" },
+  { id: "glitch-bitcrush", cat: "glitch", name: "Dead Signal Bitcrush", short: "Bitcrush", crowdPct: 15.4, icon: "glitch2" },
+  { id: "glitch-pop", cat: "glitch", name: "Toast Pop Percussion", short: "Toast Pop", crowdPct: 12.1, icon: "glitch3" },
+  { id: "glitch-laser", cat: "glitch", name: "No Signal Laser Zap", short: "Laser Zap", crowdPct: 10.2, icon: "glitch4" },
+  { id: "glitch-cowbell", cat: "glitch", name: "Chrome Cowbell Glitch", short: "Cowbell FX", crowdPct: 9.5, icon: "glitch5" },
 
-  // VOCAL / HOOK
-  { id: "vocal-robot", cat: "vocal", name: "Mr. Toasty Robot Vox", short: "Robot Vox", crowdPct: 18.2, icon: "vocal1" },
-  { id: "vocal-choir", cat: "vocal", name: "Toaster Choir Pad", short: "Choir Pad", crowdPct: 12.4, icon: "vocal2" },
-  { id: "vocal-talkbox", cat: "vocal", name: "Crispy Talkbox Riff", short: "Talkbox Riff", crowdPct: 7.6, icon: "vocal3" },
+  // VOCAL / HOOK (5)
+  { id: "vocal-robot", cat: "vocal", name: "Mr. Toasty Robot Vox", short: "Robot Vox", crowdPct: 19.6, icon: "vocal1" },
+  { id: "vocal-choir", cat: "vocal", name: "Toaster Choir Pad", short: "Choir Pad", crowdPct: 14.3, icon: "vocal2" },
+  { id: "vocal-talkbox", cat: "vocal", name: "Crispy Talkbox Riff", short: "Talkbox", crowdPct: 11.4, icon: "vocal3" },
+  { id: "vocal-vocoder", cat: "vocal", name: "Vocoder Toast Chant", short: "Vocoder", crowdPct: 9.8, icon: "vocal4" },
+  { id: "vocal-radio", cat: "vocal", name: "Midnight Radio Sample", short: "Radio Chop", crowdPct: 8.6, icon: "vocal5" },
 ];
 
 const TRAIT_MAP = Object.fromEntries(TRAITS.map((t) => [t.id, t]));
 const BOT_IDLE_IMG = "./assets/bots/bot-idle.webp";
+
+// 3 One-Click Showcase Preset Mixes
+const PRESET_MIXES = {
+  "crypt-boss": {
+    title: "CRYPT BOSS",
+    bpm: 116,
+    vibe: "dark-arcade",
+    slots: ["drums-crypt", "bass-reese", "synth-organ", "glitch-404", "vocal-choir"],
+  },
+  "toasty-bros": {
+    title: "TOASTY BROS 1-1",
+    bpm: 126,
+    vibe: "diner-funk",
+    slots: ["drums-arcade", "bass-8bit", "synth-chiptune", "glitch-pop", "vocal-talkbox"],
+  },
+  "dead-signal": {
+    title: "DEAD SIGNAL 404",
+    bpm: 124,
+    vibe: "hyperglitch",
+    slots: ["drums-808", "bass-cyber", "synth-arp", "glitch-laser", "vocal-vocoder"],
+  },
+};
+
+// Local seed fallback if API is unreachable or still deploying
+const FALLBACK_WALL = [
+  {
+    id: "local-01",
+    title: "CRYPT BOSS ANTHEM",
+    slots: ["drums-crypt", "bass-reese", "synth-organ", "glitch-404", "vocal-choir"],
+    bpm: 116,
+    vibe: "dark-arcade",
+    rarityPct: 88.4,
+    tier: "1-OF-1 PYRITE",
+    createdAt: Date.now() - 1000 * 60 * 9,
+  },
+  {
+    id: "local-02",
+    title: "TOASTY BROS 1-1",
+    slots: ["drums-arcade", "bass-8bit", "synth-chiptune", "glitch-pop", "vocal-talkbox"],
+    bpm: 126,
+    vibe: "diner-funk",
+    rarityPct: 86.2,
+    tier: "1-OF-1 PYRITE",
+    createdAt: Date.now() - 1000 * 60 * 24,
+  },
+  {
+    id: "local-03",
+    title: "DEAD SIGNAL 404",
+    slots: ["drums-808", "bass-cyber", "synth-arp", "glitch-laser", "vocal-vocoder"],
+    bpm: 124,
+    vibe: "hyperglitch",
+    rarityPct: 84.9,
+    tier: "GOLDEN GROOVE",
+    createdAt: Date.now() - 1000 * 60 * 41,
+  },
+  {
+    id: "local-04",
+    title: "MIDNIGHT DINER FUNK",
+    slots: ["drums-diner", "bass-acid", "synth-diner", "glitch-cowbell", "vocal-radio"],
+    bpm: 118,
+    vibe: "diner-funk",
+    rarityPct: 89.1,
+    tier: "1-OF-1 PYRITE",
+    createdAt: Date.now() - 1000 * 60 * 58,
+  },
+  {
+    id: "local-05",
+    title: "PYRITE PHONK PROTOCOL",
+    slots: ["drums-808", "bass-reese", "synth-pyrite", "glitch-cowbell", "vocal-robot"],
+    bpm: 122,
+    vibe: "hyperglitch",
+    rarityPct: 83.5,
+    tier: "GOLDEN GROOVE",
+    createdAt: Date.now() - 1000 * 60 * 75,
+  },
+  {
+    id: "local-06",
+    title: "CHROME TOASTER GROOVE",
+    slots: ["drums-crispy", "bass-sub", "synth-arp", "glitch-bitcrush", "vocal-robot"],
+    bpm: 118,
+    vibe: "dark-arcade",
+    rarityPct: 76.8,
+    tier: "GOLDEN GROOVE",
+    createdAt: Date.now() - 1000 * 60 * 92,
+  },
+];
 
 function iconSvg(kind) {
   switch (kind) {
@@ -86,80 +184,115 @@ function iconSvg(kind) {
       return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>';
     case "drum3":
       return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>';
+    case "drum4":
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M7 13l4-8 3 5 4-3-2 9a5 5 0 0 1-9-3z"/><path d="M4 6l2 2M20 5l-2 2M12 2v2"/></svg>';
+    case "drum5":
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="11" r="6"/><path d="M9 17v3h6v-3"/><circle cx="10" cy="10.5" r="1"/><circle cx="14" cy="10.5" r="1"/></svg>';
     case "bass1":
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0 2 3 2 0"/></svg>';
     case "bass2":
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 15c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 16l4-9 4 11 4-13 3 9 3-4"/></svg>';
     case "bass3":
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l8-6 10 3-1 4H3v-1z"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="17.5" cy="16.5" r="2"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 14l5-6h8l5 6v4H3v-4z"/><circle cx="7.5" cy="18" r="2"/><circle cx="16.5" cy="18" r="2"/></svg>';
+    case "bass4":
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="7" width="16" height="10" rx="2"/><path d="M8 12h4M10 10v4M15.5 11h.5M17.5 13h.5"/></svg>';
+    case "bass5":
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><polygon points="12,3 20,9 17,20 7,20 4,9"/><path d="M8 12l4-4 4 4-4 4-4-4z"/></svg>';
     case "synth1":
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 6v7M11 6v7M15 6v7M19 6v7M9 13v5M13 13v5M17 13v5"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 6v7M11 6v7M15 6v7M9 13v5M13 13v5M17 13v5"/></svg>';
     case "synth2":
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 17V9l8-4 8 4v8"/><path d="M4 13h16M8 9v8M16 9v8"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 16h16M6 12h12M8 8h8M12 4v16"/></svg>';
     case "synth3":
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><polygon points="12 3 15 9 21 10 16.5 14.5 17.5 21 12 18 6.5 21 7.5 14.5 3 10 9 9 12 3"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3l2.6 5.4L20 9.3l-4 3.9.9 5.5L12 16l-4.9 2.7.9-5.5-4-3.9 5.4-.9L12 3z"/></svg>';
+    case "synth4":
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 19V9M9 19V5M13 19V7M17 19V4M20 19H4"/></svg>';
+    case "synth5":
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 15h4v-6h4v9h4v-12h4v9"/></svg>';
     case "glitch1":
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h6M14 7h6M3 12h10M16 12h5M5 17h4M12 17h8"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8h6M14 8h6M3 12h10M17 12h4M6 16h12"/><path d="M9 5l-2 14M16 5l-2 14"/></svg>';
     case "glitch2":
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 12h3l2-6 3 12 3-8 2 4h5"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="9" y="10" width="6" height="4"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg>';
     case "glitch3":
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="5" y="10" width="14" height="9" rx="3"/><path d="M8 10V7a4 4 0 018 0v3M12 3v2M6 5l1.5 1.5M18 5l-1.5 1.5"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/><path d="M12 2v2M6 4l1.5 1.5M18 4l-1.5 1.5"/></svg>';
+    case "glitch4":
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 12h11l-3-4M14 12l-3 4"/><circle cx="19" cy="12" r="2.2"/><path d="M19 6v2M19 16v2"/></svg>';
+    case "glitch5":
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 5h8l3 13H5L8 5z"/><path d="M10 5V3h4v2"/><circle cx="12" cy="14" r="1.5"/></svg>';
     case "vocal1":
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M8 21h8"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>';
     case "vocal2":
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 15v-3a6 6 0 1112 0v3"/><path d="M3 14h2v4H3zM19 14h2v4h-2zM9 14c1.2 1.2 4.8 1.2 6 0"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M7 14a5 5 0 0 1 10 0"/><circle cx="12" cy="17" r="2.5"/></svg>';
     case "vocal3":
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 12c2-4 5-6 8-6s6 2 8 6c-2 4-5 6-8 6s-6-2-8-6z"/><path d="M8 12h8"/></svg>';
+    case "vocal4":
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 12h2l1.5-3 2 6 1.5-3h1"/></svg>';
     default:
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 12v0M8 8v8M12 4v16M16 8v8M20 12v0"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l9-4"/><circle cx="9" cy="14" r="2.5"/><path d="M14 12h4M14 16h4"/></svg>';
   }
 }
 
 // =========================================================================
-// STATE & AUDIO ENGINE
+// APP STATE
 // =========================================================================
 const state = {
-  slots: [null, null, null, null, null], // traitId or null
+  slots: [null, null, null, null, null],
   muted: [false, false, false, false, false],
   soloed: [false, false, false, false, false],
   bpm: 118,
-  activeStep: -1,
+  vibe: "dark-arcade",
+  wall: [...FALLBACK_WALL],
+  wallSort: "latest",
+  totalMixes: FALLBACK_WALL.length,
+  liveTraitPcts: null,
+  liveConnected: false,
+  currentStep: -1,
+  draggingTraitId: null,
+  activeTitle: "",
 };
 
 const engine = new ToasterAudioEngine({
   onStep: (step) => {
-    state.activeStep = step;
+    state.currentStep = step;
     updateStepStrip(step);
   },
 });
 
-// Expose debug handle for automated verification
-window.__FBM_BEATS__ = {
-  engine,
-  state,
-  surpriseMix: () => triggerSurpriseMix(),
-  clearStage: () => clearStage(),
-};
-
 // =========================================================================
 // DOM REFS
 // =========================================================================
-const botsRowEl = document.getElementById("bots-row");
-const traitCategoriesEl = document.getElementById("trait-categories");
-const stepStripEl = document.getElementById("step-strip");
-const stageStatusEl = document.getElementById("stage-status");
 const btnPlay = document.getElementById("btn-play");
 const playIcon = document.getElementById("play-icon");
 const playLabel = document.getElementById("play-label");
 const bpmSlider = document.getElementById("bpm-slider");
 const bpmValue = document.getElementById("bpm-value");
 const btnSurprise = document.getElementById("btn-surprise");
+const btnExportWav = document.getElementById("btn-export-wav");
+const wavLabel = document.getElementById("wav-label");
 const btnClear = document.getElementById("btn-clear");
 const btnShare = document.getElementById("btn-share");
+const headerRarityPct = document.getElementById("header-rarity-pct");
+
+const vibePillsEl = document.getElementById("vibe-pills");
+const presetPillsEl = document.getElementById("preset-pills");
+
+const stepStripEl = document.getElementById("step-strip");
+const stageStatusEl = document.getElementById("stage-status");
+const botsRowEl = document.getElementById("bots-row");
+const traitCategoriesEl = document.getElementById("trait-categories");
+
 const rarityPctEl = document.getElementById("rarity-pct");
-const headerRarityPctEl = document.getElementById("header-rarity-pct");
-const rarityTierBadgeEl = document.getElementById("rarity-tier-badge");
+const rarityTierEl = document.getElementById("rarity-tier-badge");
 const rarityActiveCountEl = document.getElementById("rarity-active-count");
 const rarityMeterFillEl = document.getElementById("rarity-meter-fill");
+const dropWallForm = document.getElementById("drop-wall-form");
+const mixTitleInput = document.getElementById("mix-title-input");
+const btnDropWall = document.getElementById("btn-drop-wall");
+
+const wallCountBadge = document.getElementById("wall-count-badge");
+const wallSourceBadge = document.getElementById("wall-source-badge");
+const wallGridEl = document.getElementById("wall-grid");
+const btnWallRefresh = document.getElementById("btn-wall-refresh");
+
 const toastBannerEl = document.getElementById("toast-banner");
 const eqCanvas = document.getElementById("eq-canvas");
 const eqCtx = eqCanvas.getContext("2d");
@@ -169,7 +302,7 @@ function showToast(msg) {
   toastBannerEl.textContent = msg;
   toastBannerEl.classList.add("show");
   if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastBannerEl.classList.remove("show"), 2400);
+  toastTimer = setTimeout(() => toastBannerEl.classList.remove("show"), 2600);
 }
 
 // =========================================================================
@@ -215,25 +348,32 @@ function buildStageSlots() {
       </div>
     `;
 
-    // Drag & Drop handlers
     slot.addEventListener("dragover", (e) => {
       e.preventDefault();
       e.dataTransfer.dropEffect = "copy";
       slot.classList.add("drag-over");
     });
+
     slot.addEventListener("dragleave", () => {
       slot.classList.remove("drag-over");
     });
+
     slot.addEventListener("drop", (e) => {
       e.preventDefault();
       slot.classList.remove("drag-over");
-      const traitId = e.dataTransfer.getData("text/plain");
+      const traitId = e.dataTransfer.getData("text/plain") || state.draggingTraitId;
       if (traitId && TRAIT_MAP[traitId]) {
         assignTraitToSlot(i, traitId);
       }
     });
 
-    // Slot button handlers
+    slot.addEventListener("click", (e) => {
+      if (e.target.closest(".slot-ctrl-btn")) return;
+      if (state.slots[i]) {
+        toggleMute(i);
+      }
+    });
+
     const btnMute = slot.querySelector(".btn-mute");
     const btnSolo = slot.querySelector(".btn-solo");
     const btnRemove = slot.querySelector(".btn-remove");
@@ -242,28 +382,20 @@ function buildStageSlots() {
       e.stopPropagation();
       toggleMute(i);
     });
+
     btnSolo.addEventListener("click", (e) => {
       e.stopPropagation();
       toggleSolo(i);
     });
+
     btnRemove.addEventListener("click", (e) => {
       e.stopPropagation();
       assignTraitToSlot(i, null);
     });
 
-    // Clicking an active bot toggles mute quickly; clicking an empty bot hints to pick a trait
-    slot.addEventListener("click", () => {
-      if (state.slots[i]) {
-        toggleMute(i);
-      } else {
-        showToast("Click or drag any glowing sound trait below onto Bot " + (i + 1));
-      }
-    });
-
     botsRowEl.appendChild(slot);
     slotNodes.push({
       root: slot,
-      figureWrap: slot.querySelector(".bot-figure-wrap"),
       img: slot.querySelector(".bot-img"),
       underGlow: slot.querySelector(".bot-under-glow"),
       label: slot.querySelector(".bot-label"),
@@ -282,18 +414,17 @@ function buildTraitConsole() {
     col.style.setProperty("--cat-color", cat.color);
     col.style.setProperty("--cat-glow", cat.glow);
 
-    const header = document.createElement("div");
-    header.className = "cat-header";
-    header.innerHTML = `
-      <div class="cat-name">${cat.name}</div>
-      <div class="cat-sub">${cat.sub}</div>
+    col.innerHTML = `
+      <div class="cat-header">
+        <div class="cat-name">${cat.name}</div>
+        <div class="cat-sub">${cat.sub}</div>
+      </div>
+      <div class="cat-orbs"></div>
     `;
-    col.appendChild(header);
 
-    const orbsRow = document.createElement("div");
-    orbsRow.className = "cat-orbs";
-
+    const orbsContainer = col.querySelector(".cat-orbs");
     const catTraits = TRAITS.filter((t) => t.cat === cat.id);
+
     for (const trait of catTraits) {
       const wrap = document.createElement("div");
       wrap.className = "trait-orb-wrap";
@@ -302,70 +433,95 @@ function buildTraitConsole() {
       orb.type = "button";
       orb.className = "trait-orb";
       orb.draggable = true;
-      orb.dataset.trait = trait.id;
-      orb.title = `${trait.name} (${trait.crowdPct}% crowd pick) — Drag onto any bot or click to assign`;
+      orb.dataset.traitId = trait.id;
+      orb.title = `${trait.name} — Drag onto a bot or click to assign (${trait.crowdPct}% crowd pick)`;
       orb.innerHTML = `${iconSvg(trait.icon)}<span class="trait-orb-badge"></span>`;
 
       orb.addEventListener("dragstart", (e) => {
-        e.dataTransfer.setData("text/plain", trait.id);
+        state.draggingTraitId = trait.id;
         e.dataTransfer.effectAllowed = "copy";
+        e.dataTransfer.setData("text/plain", trait.id);
+      });
+
+      orb.addEventListener("dragend", () => {
+        state.draggingTraitId = null;
       });
 
       orb.addEventListener("click", () => {
-        autoAssignTrait(trait.id);
+        handleTraitClick(trait.id);
       });
 
-      const lbl = document.createElement("div");
-      lbl.className = "trait-orb-label";
-      lbl.textContent = trait.short;
+      const label = document.createElement("div");
+      label.className = "trait-orb-label";
+      label.textContent = trait.short;
+
+      const pctEl = document.createElement("div");
+      pctEl.className = "trait-orb-pct";
+      pctEl.textContent = `${trait.crowdPct.toFixed(0)}%`;
 
       wrap.appendChild(orb);
-      wrap.appendChild(lbl);
-      orbsRow.appendChild(wrap);
-      orbNodes.set(trait.id, { orb, badge: orb.querySelector(".trait-orb-badge") });
+      wrap.appendChild(label);
+      wrap.appendChild(pctEl);
+      orbsContainer.appendChild(wrap);
+      orbNodes.set(trait.id, { orb, badge: orb.querySelector(".trait-orb-badge"), pctEl });
     }
 
-    col.appendChild(orbsRow);
     traitCategoriesEl.appendChild(col);
   }
 }
 
 // =========================================================================
-// MIX ACTIONS & RARITY ENGINE
+// MIXING ACTIONS
 // =========================================================================
-function assignTraitToSlot(slotIdx, traitId) {
-  engine.ensureContext();
-  state.slots[slotIdx] = traitId;
-  if (!traitId) {
-    state.muted[slotIdx] = false;
-    state.soloed[slotIdx] = false;
-  }
-  engine.setSlot(slotIdx, traitId);
-
-  // Auto-start playback when the user drops their first trait!
-  if (traitId && !engine.isPlaying) {
-    engine.start();
-  }
-  renderAll();
-}
-
-function autoAssignTrait(traitId) {
-  // If trait is already on stage, remove it (quick toggle!)
+function handleTraitClick(traitId) {
   const existingIdx = state.slots.indexOf(traitId);
   if (existingIdx !== -1) {
     assignTraitToSlot(existingIdx, null);
     return;
   }
-  // Prefer an empty slot first
+
+  const trait = TRAIT_MAP[traitId];
   const emptyIdx = state.slots.indexOf(null);
   if (emptyIdx !== -1) {
     assignTraitToSlot(emptyIdx, traitId);
     return;
   }
-  // Otherwise replace a slot of the same category if present, else slot 4
-  const cat = TRAIT_MAP[traitId].cat;
-  const sameCatIdx = state.slots.findIndex((id) => id && TRAIT_MAP[id].cat === cat);
-  assignTraitToSlot(sameCatIdx !== -1 ? sameCatIdx : 4, traitId);
+
+  const sameCatIdx = state.slots.findIndex((id) => id && TRAIT_MAP[id]?.cat === trait.cat);
+  if (sameCatIdx !== -1) {
+    assignTraitToSlot(sameCatIdx, traitId);
+    return;
+  }
+
+  assignTraitToSlot(4, traitId);
+}
+
+function assignTraitToSlot(slotIdx, traitId) {
+  if (traitId) {
+    const dupIdx = state.slots.indexOf(traitId);
+    if (dupIdx !== -1 && dupIdx !== slotIdx) {
+      state.slots[dupIdx] = null;
+      state.muted[dupIdx] = false;
+      state.soloed[dupIdx] = false;
+      engine.setSlot(dupIdx, null);
+    }
+  }
+
+  state.slots[slotIdx] = traitId || null;
+  if (!traitId) {
+    state.muted[slotIdx] = false;
+    state.soloed[slotIdx] = false;
+  }
+
+  engine.setSlot(slotIdx, traitId || null);
+
+  if (traitId && !engine.isPlaying) {
+    engine.start();
+  } else if (!state.slots.some(Boolean) && engine.isPlaying) {
+    engine.stop();
+  }
+
+  renderAll();
 }
 
 function toggleMute(slotIdx) {
@@ -382,6 +538,69 @@ function toggleSolo(slotIdx) {
   renderAll();
 }
 
+function setVibe(vibeId, announce = true) {
+  if (!VIBES[vibeId]) return;
+  state.vibe = vibeId;
+  engine.setVibe(vibeId);
+  for (const btn of vibePillsEl.querySelectorAll(".pill-btn")) {
+    btn.classList.toggle("active", btn.dataset.vibe === vibeId);
+  }
+  renderAll();
+  if (announce) {
+    showToast(`Vibe shifted to ${VIBES[vibeId].label}`);
+  }
+}
+
+function loadMix({ slots, bpm, vibe, title = "" }, autoPlay = true) {
+  if (bpm) {
+    state.bpm = Math.max(95, Math.min(140, Math.round(bpm)));
+    bpmSlider.value = String(state.bpm);
+    bpmValue.textContent = String(state.bpm);
+    engine.setBpm(state.bpm);
+  }
+  if (vibe && VIBES[vibe]) {
+    setVibe(vibe, false);
+  }
+  state.activeTitle = title || "";
+  if (title && mixTitleInput) {
+    mixTitleInput.value = title;
+  }
+  for (let i = 0; i < 5; i++) {
+    const id = slots[i] && TRAIT_MAP[slots[i]] ? slots[i] : null;
+    state.slots[i] = id;
+    state.muted[i] = false;
+    state.soloed[i] = false;
+    engine.setSlot(i, id);
+    engine.setMuted(i, false);
+    engine.setSoloed(i, false);
+  }
+  if (autoPlay && state.slots.some(Boolean)) {
+    engine.start();
+  }
+  renderAll();
+}
+
+function triggerSurpriseMix() {
+  const pick = (catId) => {
+    const list = TRAITS.filter((t) => t.cat === catId);
+    return list[Math.floor(Math.random() * list.length)].id;
+  };
+
+  const count = Math.random() < 0.72 ? 5 : 4;
+  const chosen = [pick("drums"), pick("bass"), pick("synth"), pick("glitch"), pick("vocal")];
+  if (count === 4) {
+    chosen[Math.random() < 0.5 ? 3 : 4] = null;
+  }
+
+  const vibeKeys = Object.keys(VIBES);
+  const randVibe = vibeKeys[Math.floor(Math.random() * vibeKeys.length)];
+  const randBpm = [108, 114, 118, 122, 126, 130][Math.floor(Math.random() * 6)];
+
+  loadMix({ slots: chosen, bpm: randBpm, vibe: randVibe, title: "" }, true);
+  if (mixTitleInput) mixTitleInput.value = "";
+  showToast(`Surprise Mix: ${randBpm} BPM · ${VIBES[randVibe].label}`);
+}
+
 function clearStage() {
   for (let i = 0; i < 5; i++) {
     state.slots[i] = null;
@@ -390,52 +609,273 @@ function clearStage() {
     engine.setSlot(i, null);
   }
   engine.stop();
-  state.activeStep = -1;
+  state.currentStep = -1;
   updateStepStrip(-1);
   renderAll();
 }
 
-function triggerSurpriseMix() {
-  engine.ensureContext();
-  // Pick 1 complementary trait from each of the 5 categories in iconic order:
-  // Drums, Bass, Synth, Vocal, Glitch (matches the reference concept lineup!)
-  const order = ["drums", "bass", "synth", "vocal", "glitch"];
-  for (let i = 0; i < 5; i++) {
-    const pool = TRAITS.filter((t) => t.cat === order[i]);
-    const pick = pool[Math.floor(Math.random() * pool.length)];
-    state.slots[i] = pick.id;
-    state.muted[i] = false;
-    state.soloed[i] = false;
-    engine.setSlot(i, pick.id);
-    engine.setMuted(i, false);
-    engine.setSoloed(i, false);
+// =========================================================================
+// LIVE CROWD RARITY ENGINE
+// =========================================================================
+function getTraitCrowdPct(traitId) {
+  if (state.liveTraitPcts && typeof state.liveTraitPcts[traitId] === "number") {
+    return state.liveTraitPcts[traitId];
   }
-  if (!engine.isPlaying) engine.start();
-  renderAll();
+  return TRAIT_MAP[traitId]?.crowdPct ?? 20;
 }
 
-function computeRarity() {
-  const active = state.slots.filter(Boolean).map((id) => TRAIT_MAP[id]);
+function computeMixRarity() {
+  const active = state.slots.filter(Boolean);
   if (active.length === 0) {
-    return { pct: null, tier: "IDLE STAGE", meter: 6, count: 0 };
+    return { pct: 0, label: "--.-%", tier: "IDLE STAGE", count: 0 };
   }
-  // Combine crowd pick probabilities into an authentic collector rarity % (0.4% to 65%)
-  const avgPick = active.reduce((acc, t) => acc + t.crowdPct, 0) / active.length;
-  const comboFactor = Math.pow(0.68, active.length - 1);
-  const rawPct = Math.max(0.4, Math.min(68.0, avgPick * comboFactor));
-  const pct = Number(rawPct.toFixed(1));
+
+  let sumRarity = 0;
+  for (const id of active) {
+    const pickRate = Math.min(1, getTraitCrowdPct(id) / 100);
+    sumRarity += 1 - pickRate;
+  }
+  const avg = (sumRarity / active.length) * 100;
+  const densityBonus = Math.min(6, Math.max(0, active.length - 2) * 2);
+  const pct = Math.max(5, Math.min(99.9, Math.round((avg + densityBonus) * 10) / 10));
 
   let tier = "BURNT";
-  if (pct <= 4.5) tier = "PYRITE LEGEND";
-  else if (pct <= 9.5) tier = "CHROME RARE";
-  else if (pct <= 18.0) tier = "GOLDEN TOAST";
-  else if (pct <= 30.0) tier = "CRISPY";
+  if (pct >= 86) tier = "1-OF-1 PYRITE";
+  else if (pct >= 72) tier = "GOLDEN GROOVE";
+  else if (pct >= 56) tier = "TOASTED";
+  else if (pct >= 40) tier = "CRISPY";
 
-  // Lower % = rarer = fuller neon meter
-  const meter = Math.max(14, Math.min(100, Math.round(100 - pct * 1.4)));
-  return { pct, tier, meter, count: active.length };
+  return {
+    pct,
+    label: pct.toFixed(1) + "%",
+    tier,
+    count: active.length,
+  };
 }
 
+// =========================================================================
+// LIVE WALL API INTEGRATION (with graceful fallback)
+// =========================================================================
+async function fetchLiveWall(quiet = false) {
+  try {
+    const res = await fetch(API_URL, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if (!data || !data.ok) throw new Error("Bad payload");
+
+    state.totalMixes = data.total || 0;
+    if (data.traitPcts) {
+      state.liveTraitPcts = data.traitPcts;
+    } else if (data.traitCounts && data.total) {
+      const pcts = {};
+      for (const t of TRAITS) {
+        pcts[t.id] = Math.round(((data.traitCounts[t.id] || 0) / Math.max(1, data.total)) * 1000) / 10;
+      }
+      state.liveTraitPcts = pcts;
+    }
+    if (Array.isArray(data.wall) && data.wall.length) {
+      state.wall = data.wall;
+    }
+    state.liveConnected = true;
+    wallSourceBadge.textContent = "LIVE CROWD";
+    renderAll();
+    renderWall();
+    if (!quiet) showToast("Live Mix Wall refreshed!");
+  } catch {
+    state.liveConnected = false;
+    wallSourceBadge.textContent = "SHOWCASE MODE";
+    renderWall();
+  }
+}
+
+async function publishToWall(e) {
+  e.preventDefault();
+  const activeCount = state.slots.filter(Boolean).length;
+  if (activeCount < 1) {
+    showToast("Add at least 1 bot to your mix before dropping to the wall!");
+    return;
+  }
+
+  const rawTitle = (mixTitleInput.value || "").trim().slice(0, 28);
+  const title = rawTitle || `TOAST MIX #${state.totalMixes + 1}`;
+
+  btnDropWall.disabled = true;
+  btnDropWall.textContent = "DROPPING...";
+
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        slots: state.slots,
+        bpm: state.bpm,
+        vibe: state.vibe,
+        title,
+      }),
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data || !data.ok) {
+      throw new Error((data && data.error) || "Publish failed");
+    }
+
+    state.totalMixes = data.total || state.totalMixes + 1;
+    if (data.traitPcts) state.liveTraitPcts = data.traitPcts;
+    if (Array.isArray(data.wall)) state.wall = data.wall;
+    state.liveConnected = true;
+    wallSourceBadge.textContent = "LIVE CROWD";
+    mixTitleInput.value = "";
+    renderAll();
+    renderWall();
+    showToast(`"${data.entry.title}" dropped to the Live Mix Wall!`);
+  } catch (err) {
+    // Graceful local wall fallback if backend endpoint is offline or cooling down
+    if (String(err.message || "").toLowerCase().includes("cooling")) {
+      showToast(err.message);
+    } else {
+      const rarity = computeMixRarity();
+      const localEntry = {
+        id: "local-" + Date.now(),
+        title: title.toUpperCase(),
+        slots: [...state.slots],
+        bpm: state.bpm,
+        vibe: state.vibe,
+        rarityPct: rarity.pct,
+        tier: rarity.tier,
+        createdAt: Date.now(),
+      };
+      state.wall = [localEntry, ...state.wall].slice(0, 80);
+      state.totalMixes += 1;
+      mixTitleInput.value = "";
+      renderWall();
+      showToast(`"${localEntry.title}" added to Mix Wall!`);
+    }
+  } finally {
+    btnDropWall.disabled = false;
+    btnDropWall.innerHTML = "&#128293; DROP TO WALL";
+  }
+}
+
+function formatAgo(ts) {
+  const sec = Math.max(1, Math.floor((Date.now() - (ts || Date.now())) / 1000));
+  if (sec < 60) return "just now";
+  const min = Math.floor(sec / 60);
+  if (min < 60) return `${min}m ago`;
+  const hr = Math.floor(min / 60);
+  if (hr < 24) return `${hr}h ago`;
+  return `${Math.floor(hr / 24)}d ago`;
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderWall() {
+  const list = [...state.wall];
+  if (state.wallSort === "rarest") {
+    list.sort((a, b) => (b.rarityPct || 0) - (a.rarityPct || 0) || (b.createdAt || 0) - (a.createdAt || 0));
+  } else {
+    list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  }
+
+  wallCountBadge.textContent = `${state.totalMixes} MIX${state.totalMixes === 1 ? "" : "ES"}`;
+  wallGridEl.innerHTML = "";
+
+  for (const item of list.slice(0, 18)) {
+    const card = document.createElement("article");
+    card.className = "wall-card";
+    const vibeObj = VIBES[item.vibe] || VIBES["dark-arcade"];
+    const chipsHtml = (item.slots || [])
+      .filter(Boolean)
+      .map((id) => {
+        const t = TRAIT_MAP[id];
+        if (!t) return "";
+        const cat = CAT_MAP[t.cat];
+        return `<span class="wall-trait-chip" style="--chip-color:${cat.color}">${escapeHtml(t.short)}</span>`;
+      })
+      .join("");
+
+    card.innerHTML = `
+      <div class="wall-card-top">
+        <div>
+          <div class="wall-card-title">${escapeHtml(item.title || "UNTITLED TOAST MIX")}</div>
+          <div class="wall-card-meta">
+            <span class="wall-meta-pill">${item.bpm || 118} BPM</span>
+            <span class="wall-meta-pill vibe">${escapeHtml(vibeObj.short)}</span>
+          </div>
+        </div>
+        <div class="wall-rarity-col">
+          <div class="wall-rarity-num">${Number(item.rarityPct || 0).toFixed(1)}%</div>
+          <div class="wall-rarity-tier">${escapeHtml(item.tier || "TOASTED")}</div>
+        </div>
+      </div>
+      <div class="wall-traits">${chipsHtml}</div>
+      <div class="wall-card-footer">
+        <span class="wall-time">${formatAgo(item.createdAt)}</span>
+        <button type="button" class="btn-wall-play">&#9654; LOAD &amp; PLAY</button>
+      </div>
+    `;
+
+    card.querySelector(".btn-wall-play").addEventListener("click", () => {
+      loadMix(
+        {
+          slots: item.slots || [],
+          bpm: item.bpm || 118,
+          vibe: item.vibe || "dark-arcade",
+          title: item.title || "",
+        },
+        true
+      );
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`Playing "${item.title}" (${item.bpm || 118} BPM · ${vibeObj.short})`);
+    });
+
+    wallGridEl.appendChild(card);
+  }
+}
+
+// =========================================================================
+// INSTANT 2-BAR LOSSLESS WAV EXPORT
+// =========================================================================
+async function handleExportWav() {
+  if (!state.slots.some(Boolean)) {
+    showToast("Add at least 1 bot before exporting WAV!");
+    return;
+  }
+  btnExportWav.disabled = true;
+  wavLabel.textContent = "RENDERING...";
+  try {
+    const { blob, durationSec } = await engine.exportLoopWav(2);
+    const slug = (mixTitleInput.value || state.activeTitle || state.vibe || "mix")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "mix";
+    const filename = `mr-toastys-beats-${slug}-${state.bpm}bpm.wav`;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    showToast(`Downloaded ${filename} (${durationSec}s lossless 2-bar loop)`);
+    return { ok: true, filename, bytes: blob.size, durationSec };
+  } catch (err) {
+    showToast(err.message || "WAV export failed");
+    return { ok: false, error: err.message };
+  } finally {
+    btnExportWav.disabled = false;
+    wavLabel.textContent = "EXPORT WAV";
+  }
+}
+
+// =========================================================================
+// RENDER UI
+// =========================================================================
 function renderAll() {
   const anySolo = state.soloed.some((s, i) => s && state.slots[i]);
 
@@ -445,18 +885,19 @@ function renderAll() {
     const cat = trait ? CAT_MAP[trait.cat] : null;
     const node = slotNodes[i];
 
-    const effectivelyMuted =
-      !trait || state.muted[i] || (anySolo && !state.soloed[i]);
+    const isAudible =
+      !!trait && !state.muted[i] && (!anySolo || state.soloed[i]);
 
     node.root.classList.toggle("active", !!trait);
-    node.root.classList.toggle("muted", !!trait && effectivelyMuted);
-    node.root.classList.toggle("has-flags", state.muted[i] || state.soloed[i]);
+    node.root.classList.toggle("muted", !!trait && !isAudible);
+    node.btnMute.classList.toggle("is-muted", state.muted[i]);
+    node.btnSolo.classList.toggle("is-solo", state.soloed[i]);
 
     if (trait && cat) {
       node.root.style.setProperty("--slot-color", cat.color);
       node.root.style.setProperty("--slot-glow", cat.glow);
       if (node.img.getAttribute("src") !== cat.botImg) {
-        node.img.src = cat.botImg;
+        node.img.setAttribute("src", cat.botImg);
       }
       node.label.innerHTML = `
         <span class="bot-trait-pill">
@@ -468,53 +909,53 @@ function renderAll() {
       node.root.style.removeProperty("--slot-color");
       node.root.style.removeProperty("--slot-glow");
       if (node.img.getAttribute("src") !== BOT_IDLE_IMG) {
-        node.img.src = BOT_IDLE_IMG;
+        node.img.setAttribute("src", BOT_IDLE_IMG);
       }
       node.label.innerHTML = `<span class="bot-empty-hint">SLOT ${i + 1} &middot; DROP TRAIT</span>`;
     }
-
-    node.btnMute.classList.toggle("is-muted", state.muted[i]);
-    node.btnSolo.classList.toggle("is-solo", state.soloed[i]);
   }
 
-  // Update trait orb badges
-  for (const [traitId, { orb, badge }] of orbNodes.entries()) {
-    const idx = state.slots.indexOf(traitId);
-    orb.classList.toggle("in-use", idx !== -1);
-    badge.textContent = idx !== -1 ? String(idx + 1) : "";
+  for (const trait of TRAITS) {
+    const ref = orbNodes.get(trait.id);
+    if (!ref) continue;
+    const slotIdx = state.slots.indexOf(trait.id);
+    const inUse = slotIdx !== -1;
+    ref.orb.classList.toggle("in-use", inUse);
+    ref.badge.textContent = inUse ? String(slotIdx + 1) : "";
+    const pct = getTraitCrowdPct(trait.id);
+    ref.pctEl.textContent = `${pct.toFixed(0)}%`;
+    ref.orb.title = `${trait.name} — Drag onto a bot or click to assign (${pct.toFixed(1)}% crowd pick)`;
   }
 
-  // Update Play button
   btnPlay.classList.toggle("playing", engine.isPlaying);
   playIcon.innerHTML = engine.isPlaying ? "&#9646;&#9646;" : "&#9654;";
   playLabel.textContent = engine.isPlaying ? "PAUSE" : "PLAY";
 
-  // Update rarity
-  const r = computeRarity();
-  if (r.pct === null) {
-    rarityPctEl.textContent = "--.-%";
-    headerRarityPctEl.textContent = "READY";
-    stageStatusEl.textContent = "READY · DROP A TRAIT OR HIT SURPRISE MIX";
+  const rarity = computeMixRarity();
+  rarityPctEl.textContent = rarity.label;
+  rarityTierEl.textContent = rarity.tier;
+  rarityActiveCountEl.textContent = `${rarity.count} / 5 BOTS`;
+  rarityMeterFillEl.style.width = `${rarity.pct}%`;
+  headerRarityPct.textContent = rarity.count ? `${Math.round(rarity.pct)}%` : "0%";
+
+  const vibeInfo = VIBES[state.vibe] || VIBES["dark-arcade"];
+  if (rarity.count === 0) {
+    stageStatusEl.textContent = "READY · DROP A TRAIT OR PICK A PRESET";
+  } else if (engine.isPlaying) {
+    stageStatusEl.textContent = `LIVE · ${state.bpm} BPM · ${vibeInfo.short} · ${rarity.count} BOTS SYNCED`;
   } else {
-    rarityPctEl.textContent = r.pct.toFixed(1) + "%";
-    headerRarityPctEl.textContent = r.pct.toFixed(1) + "%";
-    stageStatusEl.textContent = engine.isPlaying
-      ? `LIVE GROOVE · ${state.bpm} BPM · ${r.count}/5 BOTS ACTIVE`
-      : `PAUSED · ${state.bpm} BPM · PRESS PLAY`;
+    stageStatusEl.textContent = `PAUSED · ${state.bpm} BPM · ${vibeInfo.short} · PRESS PLAY`;
   }
-  rarityTierBadgeEl.textContent = r.tier;
-  rarityActiveCountEl.textContent = `${r.count} / 5 BOTS`;
-  rarityMeterFillEl.style.width = r.meter + "%";
 }
 
 // =========================================================================
-// URL SHARE LINK ENCODING / DECODING
+// URL SHARE ENCODING / DECODING
 // =========================================================================
 function buildShareUrl() {
   const url = new URL(window.location.href);
-  const mixStr = state.slots.map((s) => s || "_").join(",");
-  url.searchParams.set("mix", mixStr);
+  url.searchParams.set("mix", state.slots.map((s) => s || "_").join(","));
   url.searchParams.set("bpm", String(state.bpm));
+  url.searchParams.set("vibe", state.vibe);
   return url.toString();
 }
 
@@ -527,33 +968,34 @@ function loadMixFromUrl() {
     bpmValue.textContent = String(state.bpm);
     engine.setBpm(state.bpm);
   }
+  const vibeParam = params.get("vibe");
+  if (vibeParam && VIBES[vibeParam]) {
+    setVibe(vibeParam, false);
+  }
   const mixParam = params.get("mix");
-  if (mixParam) {
-    const parts = mixParam.split(",").slice(0, 5);
-    let loaded = 0;
-    for (let i = 0; i < 5; i++) {
-      const id = parts[i];
-      if (id && id !== "_" && TRAIT_MAP[id]) {
-        state.slots[i] = id;
-        engine.setSlot(i, id);
-        loaded++;
-      }
-    }
-    if (loaded > 0) {
-      showToast("Loaded shared Toaster Mix! Press PLAY to listen.");
+  if (!mixParam) return false;
+  const parts = mixParam.split(",").slice(0, 5);
+  let loadedAny = false;
+  for (let i = 0; i < 5; i++) {
+    const id = parts[i];
+    if (id && id !== "_" && TRAIT_MAP[id]) {
+      state.slots[i] = id;
+      engine.setSlot(i, id);
+      loadedAny = true;
     }
   }
+  return loadedAny;
 }
 
 // =========================================================================
-// LIVE EQUALIZER CANVAS + STEAM / GLITCH PARTICLES + BEAT BOBBING
+// LIVE EQUALIZER CANVAS + RHYTHMIC BOT ANIMATION LOOP
 // =========================================================================
 const steamParticles = [];
 let lastFrameTime = performance.now();
 
 function resizeCanvas() {
-  const rect = eqCanvas.getBoundingClientRect();
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = eqCanvas.getBoundingClientRect();
   const w = Math.max(1, Math.floor(rect.width * dpr));
   const h = Math.max(1, Math.floor(rect.height * dpr));
   if (eqCanvas.width !== w || eqCanvas.height !== h) {
@@ -573,24 +1015,25 @@ function hexToRgba(hex, alpha) {
 function renderFrame(now) {
   const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
   lastFrameTime = now;
-  engine.decayPulses(dt);
 
   resizeCanvas();
+  engine.decayPulses(dt);
+
   const W = eqCanvas.width;
   const H = eqCanvas.height;
   eqCtx.clearRect(0, 0, W, H);
 
-  const centerY = H * 0.57;
-  const totalBars = 120;
+  const centerY = H * 0.56;
+  const totalBars = 110;
   const barGap = W / totalBars;
-  const barW = Math.max(2, barGap * 0.56);
+  const barW = Math.max(2, barGap * 0.52);
+
   const anySolo = state.soloed.some((s, i) => s && state.slots[i]);
 
-  // Draw glowing mirrored neon equalizer bars behind the 5 bots
   for (let b = 0; b < totalBars; b++) {
-    const u = b / totalBars; // 0..1 across stage
+    const u = b / totalBars;
     const slotIdx = Math.min(4, Math.floor(u * 5));
-    const localU = (u * 5) - slotIdx; // 0..1 inside slot zone
+    const localU = u * 5 - slotIdx;
     const traitId = state.slots[slotIdx];
     const trait = traitId ? TRAIT_MAP[traitId] : null;
     const cat = trait ? CAT_MAP[trait.cat] : null;
@@ -608,7 +1051,6 @@ function renderFrame(now) {
         const bin = Math.min(spec.length - 1, Math.floor(Math.abs(localU - 0.5) * 2 * 22) + 1);
         freqVal = spec[bin] / 255;
       }
-      // Combine real AnalyserNode FFT with live beat pulse + harmonic ripple
       const pulse = engine.slotPulse[slotIdx];
       const wave1 = 0.5 + 0.5 * Math.sin(now * 0.011 + b * 0.62 + slotIdx * 1.7);
       const wave2 = 0.5 + 0.5 * Math.cos(now * 0.017 - b * 0.31 + slotIdx * 2.4);
@@ -626,13 +1068,11 @@ function renderFrame(now) {
     const halfH = Math.max(4, amp * H * 0.38);
     const x = b * barGap + (barGap - barW) * 0.5;
 
-    // Soft outer glow
     if (amp > 0.12) {
       eqCtx.fillStyle = hexToRgba(color, 0.22);
       eqCtx.fillRect(x - 1.5, centerY - halfH - 4, barW + 3, halfH * 2 + 8);
     }
 
-    // Crisp vertical neon bar with hot bright center
     const grad = eqCtx.createLinearGradient(0, centerY - halfH, 0, centerY + halfH);
     grad.addColorStop(0, hexToRgba(color, 0.15));
     grad.addColorStop(0.35, hexToRgba(color, 0.9));
@@ -644,11 +1084,9 @@ function renderFrame(now) {
     eqCtx.fillRect(x, centerY - halfH, barW, halfH * 2);
   }
 
-  // Subtle horizontal neon baseline spine
   eqCtx.fillStyle = "rgba(255,255,255,0.12)";
   eqCtx.fillRect(0, centerY - 1, W, 2);
 
-  // Per-bot rhythmic bounce + molten vocal steam particles
   for (let i = 0; i < 5; i++) {
     const traitId = state.slots[i];
     const trait = traitId ? TRAIT_MAP[traitId] : null;
@@ -665,7 +1103,6 @@ function renderFrame(now) {
       node.img.style.transform = `translate3d(0, ${bobY.toFixed(1)}px, 0) scale(${scaleX.toFixed(3)}, ${scaleY.toFixed(3)}) rotate(${(sway * 0.45).toFixed(2)}deg)`;
       node.underGlow.style.transform = `scale(${(1 + p * 0.25).toFixed(2)})`;
 
-      // Spawn golden steam particles above active vocal bots
       if (trait.cat === "vocal" && Math.random() < 0.35) {
         const slotCenterX = ((i + 0.5) / 5) * W;
         steamParticles.push({
@@ -683,7 +1120,6 @@ function renderFrame(now) {
     }
   }
 
-  // Draw & update golden steam particles
   for (let i = steamParticles.length - 1; i >= 0; i--) {
     const pt = steamParticles[i];
     pt.x += pt.vx * dt;
@@ -731,6 +1167,10 @@ btnSurprise.addEventListener("click", () => {
   triggerSurpriseMix();
 });
 
+btnExportWav.addEventListener("click", () => {
+  handleExportWav();
+});
+
 btnClear.addEventListener("click", () => {
   clearStage();
 });
@@ -746,6 +1186,33 @@ btnShare.addEventListener("click", async () => {
   }
 });
 
+vibePillsEl.addEventListener("click", (e) => {
+  const btn = e.target.closest(".pill-btn");
+  if (!btn || !btn.dataset.vibe) return;
+  setVibe(btn.dataset.vibe, true);
+});
+
+presetPillsEl.addEventListener("click", (e) => {
+  const btn = e.target.closest(".preset-btn");
+  if (!btn || !btn.dataset.preset) return;
+  const preset = PRESET_MIXES[btn.dataset.preset];
+  if (!preset) return;
+  loadMix(preset, true);
+  showToast(`Loaded preset: ${preset.title} (${preset.bpm} BPM)`);
+});
+
+dropWallForm.addEventListener("submit", publishToWall);
+
+document.querySelectorAll(".sort-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.wallSort = btn.dataset.sort || "latest";
+    document.querySelectorAll(".sort-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    renderWall();
+  });
+});
+
+btnWallRefresh.addEventListener("click", () => fetchLiveWall(false));
+
 window.addEventListener("keydown", (e) => {
   if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
   if (e.code === "Space") {
@@ -758,9 +1225,27 @@ window.addEventListener("keydown", (e) => {
   }
 });
 
+// Expose verification/debug hook
+window.__fbmBeats = {
+  traits: TRAITS,
+  presets: PRESET_MIXES,
+  vibes: VIBES,
+  state,
+  engine,
+  loadMix,
+  setVibe,
+  exportWav: handleExportWav,
+};
+
 buildStepStrip();
 buildStageSlots();
 buildTraitConsole();
-loadMixFromUrl();
+const loadedUrl = loadMixFromUrl();
+if (!loadedUrl) {
+  // Preload Crypt Boss on stage (paused until user hits Play, or click a preset) so stage looks alive immediately
+  loadMix(PRESET_MIXES["crypt-boss"], false);
+}
 renderAll();
+renderWall();
+fetchLiveWall(true);
 requestAnimationFrame(renderFrame);

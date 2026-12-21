@@ -1,40 +1,139 @@
-/* FBM Bootleg Blister-Pack Action Figure Maker — App Controller */
+/* Mr. Toasty's Blister Pack — App Controller v2 (12 Figures, 15 Accessories, 10 Themes, Live Crowd Rarity & Wall) */
 (() => {
+  const API_URL = "https://tt-fbm-toast-d3fc.vercel.app/api/blister";
+
   const FIGURES = [
-    { id: "mr-toasty-chrome", name: "Mr. Toasty", sub: "Chrome Skull", pick: 21.4, defaultTitle: "MR. TOASTY" },
-    { id: "pyrite-king", name: "Pyrite King", sub: "Gold Crystal", pick: 14.8, defaultTitle: "PYRITE KING" },
-    { id: "dead-signal-404", name: "Dead Signal", sub: "404 Glitch", pick: 16.2, defaultTitle: "DEAD SIGNAL" },
-    { id: "fat-coty-arcade", name: "Fat Coty", sub: "Arcade Captain", pick: 19.5, defaultTitle: "FAT COTY" },
-    { id: "burnt-toast-bot", name: "Burnt Bot", sub: "Toaster Mech", pick: 15.6, defaultTitle: "BURNT BOT" },
-    { id: "uv-wraith", name: "UV Wraith", sub: "Toxic Crystal", pick: 12.5, defaultTitle: "UV WRAITH" },
+    { id: "mr-toasty-chrome", name: "Mr. Toasty", sub: "Chrome Skull", pick: 12.4, defaultTitle: "MR. TOASTY" },
+    { id: "pyrite-king", name: "Pyrite King", sub: "Gold Crystal", pick: 8.6, defaultTitle: "PYRITE KING" },
+    { id: "dead-signal-404", name: "Dead Signal", sub: "404 Glitch", pick: 9.2, defaultTitle: "DEAD SIGNAL" },
+    { id: "fat-coty-arcade", name: "Fat Coty", sub: "Arcade Captain", pick: 10.5, defaultTitle: "FAT COTY" },
+    { id: "burnt-toast-bot", name: "Burnt Bot", sub: "Toaster Mech", pick: 8.4, defaultTitle: "BURNT BOT" },
+    { id: "uv-wraith", name: "UV Wraith", sub: "Toxic Crystal", pick: 7.2, defaultTitle: "UV WRAITH" },
+    { id: "winged-chrome", name: "Winged Chrome", sub: "Angel Biker", pick: 7.8, defaultTitle: "WINGED CHROME" },
+    { id: "quartz-crown", name: "Quartz Crown", sub: "Ice Crystal", pick: 6.9, defaultTitle: "QUARTZ CROWN" },
+    { id: "toasty-bros-hero", name: "Toasty Bros", sub: "World 1-1 Hero", pick: 8.9, defaultTitle: "TOASTY BROS" },
+    { id: "crypt-knight", name: "Crypt Knight", sub: "Dungeon Armor", pick: 7.5, defaultTitle: "CRYPT KNIGHT" },
+    { id: "cyber-cat", name: "Cyber Cat", sub: "Chrome Feline", pick: 6.8, defaultTitle: "CYBER CAT" },
+    { id: "golden-mech", name: "Golden Mech", sub: "Pyrite Toaster", pick: 5.8, defaultTitle: "GOLDEN MECH" },
   ];
 
   const ACCESSORIES = [
-    { id: "chrome-toaster", name: "Chrome Toaster", pick: 18.2 },
-    { id: "butter-pat", name: "Melting Butter", pick: 14.5 },
-    { id: "cybertruck", name: "Cybertruck", pick: 16.8 },
-    { id: "toast-blaster", name: "Toast Blaster", pick: 11.4 },
-    { id: "pizza-box", name: "Pizza Box", pick: 9.6 },
-    { id: "pyrite-crown", name: "Pyrite Crown", pick: 8.2 },
-    { id: "crt-tv", name: "404 CRT TV", pick: 10.1 },
-    { id: "butter-knife", name: "Butter Knife", pick: 5.8 },
-    { id: "skull-soda", name: "Skull Soda", pick: 5.4 },
+    { id: "chrome-toaster", name: "Chrome Toaster", pick: 10.4 },
+    { id: "butter-pat", name: "Melting Butter", pick: 8.8 },
+    { id: "cybertruck", name: "Cybertruck", pick: 9.6 },
+    { id: "toast-blaster", name: "Toast Blaster", pick: 7.2 },
+    { id: "pizza-box", name: "Pizza Box", pick: 6.4 },
+    { id: "pyrite-crown", name: "Pyrite Crown", pick: 5.8 },
+    { id: "crt-tv", name: "404 CRT TV", pick: 6.8 },
+    { id: "butter-knife", name: "Butter Knife", pick: 4.5 },
+    { id: "skull-soda", name: "Skull Soda", pick: 4.9 },
+    { id: "chicken-cannon", name: "Chicken Cannon", pick: 6.6 },
+    { id: "mimic-chest", name: "Mimic Chest", pick: 6.1 },
+    { id: "ice-wolf", name: "Ice Wolf", pick: 5.7 },
+    { id: "starship-rocket", name: "Starship Mars", pick: 6.5 },
+    { id: "golden-armor", name: "Golden Armor", pick: 5.5 },
+    { id: "arcade-fries", name: "Arcade Fries", pick: 5.2 },
   ];
 
   const THEME_LIST = [
-    { id: "arcade-noir", name: "Arcade Noir", pick: 24.5 },
-    { id: "pyrite-gold", name: "Pyrite Gold Foil", pick: 14.2 },
-    { id: "dead-signal", name: "Dead Signal 404", pick: 18.8 },
-    { id: "diner-mint", name: "Retro Diner Mint", pick: 13.4 },
-    { id: "burnt-warning", name: "Burnt Warning", pick: 16.9 },
-    { id: "uv-toxic", name: "UV Toxic", pick: 12.2 },
+    { id: "arcade-noir", name: "Arcade Noir", pick: 14.5 },
+    { id: "pyrite-gold", name: "Pyrite Gold Foil", pick: 9.2 },
+    { id: "dead-signal", name: "Dead Signal 404", pick: 11.4 },
+    { id: "diner-mint", name: "Retro Diner Mint", pick: 8.4 },
+    { id: "burnt-warning", name: "Burnt Warning", pick: 9.8 },
+    { id: "uv-toxic", name: "UV Toxic", pick: 8.2 },
+    { id: "toasty-crypt", name: "Toasty Crypt", pick: 10.6 },
+    { id: "world-1-1", name: "World 1-1", pick: 10.1 },
+    { id: "chrome-holo", name: "Chrome Holo", pick: 9.3 },
+    { id: "neon-receipt", name: "Neon Receipt", pick: 8.5 },
   ];
 
   const FINISHES = [
-    { id: "clear-gloss", name: "Clear Gloss", desc: "Factory PET", pick: 44.0 },
-    { id: "holo-foil", name: "Holo Foil", desc: "Prism Sheen", pick: 22.5 },
-    { id: "scuffed-vintage", name: "Scuffed Vintage", desc: "90s Shelf Wear", pick: 21.0 },
-    { id: "cracked-mint", name: "Cracked Mint", desc: "Transit Stress", pick: 12.5 },
+    { id: "clear-gloss", name: "Clear Gloss", desc: "Factory PET", pick: 42.0 },
+    { id: "holo-foil", name: "Holo Foil", desc: "Prism Sheen", pick: 24.5 },
+    { id: "scuffed-vintage", name: "Scuffed Vintage", desc: "90s Shelf Wear", pick: 20.5 },
+    { id: "cracked-mint", name: "Cracked Mint", desc: "Transit Stress", pick: 13.0 },
+  ];
+
+  const FALLBACK_WALL = [
+    {
+      id: "seed-06",
+      figure: "golden-mech",
+      tray1: "golden-armor",
+      tray2: "chrome-toaster",
+      tray3: "butter-knife",
+      theme: "pyrite-gold",
+      finish: "cracked-mint",
+      name: "GOLDEN MECH",
+      subtitle: "HEAVY PYRITE UNIT",
+      warning: "WARNING: CERTIFIED BOOTLEG GRAIL",
+      createdAt: Date.now() - 1000 * 60 * 8,
+    },
+    {
+      id: "seed-05",
+      figure: "cyber-cat",
+      tray1: "crt-tv",
+      tray2: "skull-soda",
+      tray3: "pizza-box",
+      theme: "neon-receipt",
+      finish: "holo-foil",
+      name: "CYBER CAT",
+      subtitle: "NEON NIGHT SHIFT",
+      warning: "WARNING: 404 NO SIGNAL",
+      createdAt: Date.now() - 1000 * 60 * 24,
+    },
+    {
+      id: "seed-04",
+      figure: "winged-chrome",
+      tray1: "starship-rocket",
+      tray2: "cybertruck",
+      tray3: "pyrite-crown",
+      theme: "chrome-holo",
+      finish: "holo-foil",
+      name: "WINGED CHROME",
+      subtitle: "MARS FLIGHT EDITION",
+      warning: "WARNING: EXTRA CRISPY",
+      createdAt: Date.now() - 1000 * 60 * 44,
+    },
+    {
+      id: "seed-03",
+      figure: "toasty-bros-hero",
+      tray1: "chicken-cannon",
+      tray2: "arcade-fries",
+      tray3: "toast-blaster",
+      theme: "world-1-1",
+      finish: "clear-gloss",
+      name: "TOASTY BROS",
+      subtitle: "WORLD 1-1 EDITION",
+      warning: "WARNING: CHOKING HAZARD — TOO MUCH BUTTER",
+      createdAt: Date.now() - 1000 * 60 * 68,
+    },
+    {
+      id: "seed-02",
+      figure: "crypt-knight",
+      tray1: "mimic-chest",
+      tray2: "golden-armor",
+      tray3: "ice-wolf",
+      theme: "toasty-crypt",
+      finish: "scuffed-vintage",
+      name: "CRYPT KNIGHT",
+      subtitle: "DUNGEON SERIES 01",
+      warning: "WARNING: CERTIFIED BOOTLEG GRAIL",
+      createdAt: Date.now() - 1000 * 60 * 92,
+    },
+    {
+      id: "seed-01",
+      figure: "mr-toasty-chrome",
+      tray1: "chrome-toaster",
+      tray2: "butter-pat",
+      tray3: "cybertruck",
+      theme: "arcade-noir",
+      finish: "clear-gloss",
+      name: "MR. TOASTY",
+      subtitle: "THERAPY TOASTER",
+      warning: "WARNING: EXTRA CRISPY",
+      createdAt: Date.now() - 1000 * 60 * 120,
+    },
   ];
 
   const state = {
@@ -48,6 +147,13 @@
     activeSlot: 0,
   };
 
+  let liveTotal = FALLBACK_WALL.length;
+  let liveTraitCounts = null;
+  let liveConnected = false;
+  let wallEntries = [...FALLBACK_WALL];
+  let wallSort = "latest";
+  let assetsLoaded = false;
+
   const tilt = { x: 0, y: 0 };
   const images = { figures: {}, accessories: {} };
 
@@ -60,28 +166,57 @@
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
   }
 
-  function computeRarity() {
-    const fig = FIGURES.find((f) => f.id === state.figure) || FIGURES[0];
-    const accs = state.accessories.map((id) => ACCESSORIES.find((a) => a.id === id) || ACCESSORIES[0]);
-    const thm = THEME_LIST.find((t) => t.id === state.theme) || THEME_LIST[0];
-    const fin = FINISHES.find((f) => f.id === state.finish) || FINISHES[0];
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
-    // Weighted geometric mean mapped to crisp collectible rarity scale (0.4% - 28%)
+  function relativeTime(ts) {
+    const diff = Math.max(0, Math.floor((Date.now() - (ts || Date.now())) / 1000));
+    if (diff < 60) return "just now";
+    if (diff < 3600) return Math.floor(diff / 60) + "m ago";
+    if (diff < 86400) return Math.floor(diff / 3600) + "h ago";
+    return Math.floor(diff / 86400) + "d ago";
+  }
+
+  function getPickPct(category, id, fallbackPct) {
+    if (!liveTraitCounts || !liveTotal) return fallbackPct;
+    const cat = liveTraitCounts[category];
+    if (!cat) return fallbackPct;
+    const denom = category === "accessories" ? liveTotal * 3 : liveTotal;
+    const raw = ((cat[id] || 0) / Math.max(1, denom)) * 100;
+    return Math.max(0.5, Math.round(raw * 10) / 10);
+  }
+
+  function computeRarityFor(recipeState) {
+    const fig = FIGURES.find((f) => f.id === recipeState.figure) || FIGURES[0];
+    const accIds = recipeState.accessories || [recipeState.tray1, recipeState.tray2, recipeState.tray3];
+    const accs = accIds.map((id) => ACCESSORIES.find((a) => a.id === id) || ACCESSORIES[0]);
+    const thm = THEME_LIST.find((t) => t.id === recipeState.theme) || THEME_LIST[0];
+    const fin = FINISHES.find((f) => f.id === recipeState.finish) || FINISHES[0];
+
+    const figPick = getPickPct("figure", fig.id, fig.pick);
+    const accPicks = accs.map((a) => getPickPct("accessories", a.id, a.pick));
+    const thmPick = getPickPct("theme", thm.id, thm.pick);
+    const finPick = getPickPct("finish", fin.id, fin.pick);
+
     const factors = [
-      fig.pick / 16.6,
-      accs[0].pick / 11.1,
-      accs[1].pick / 11.1,
-      accs[2].pick / 11.1,
-      thm.pick / 16.6,
-      fin.pick / 25.0,
+      figPick / (100 / FIGURES.length),
+      accPicks[0] / (100 / ACCESSORIES.length),
+      accPicks[1] / (100 / ACCESSORIES.length),
+      accPicks[2] / (100 / ACCESSORIES.length),
+      thmPick / (100 / THEME_LIST.length),
+      finPick / (100 / FINISHES.length),
     ];
     const prod = factors.reduce((a, b) => a * b, 1);
     const score = Math.pow(prod, 1 / 2.2);
-    // Bonus uniqueness if all 3 accessories are distinct
-    const uniqueCount = new Set(state.accessories).size;
+    const uniqueCount = new Set(accIds).size;
     const uniqueMult = uniqueCount === 3 ? 0.85 : uniqueCount === 2 ? 1.15 : 1.4;
     const pct = Math.max(0.4, Math.min(24.0, 1.35 * score * uniqueMult));
 
@@ -95,11 +230,42 @@
       pct,
       pctLabel: pct.toFixed(1) + "%",
       tier,
-      fig,
-      accs,
-      thm,
-      fin,
+      fig: { ...fig, pick: figPick },
+      accs: accs.map((a, i) => ({ ...a, pick: accPicks[i] })),
+      thm: { ...thm, pick: thmPick },
+      fin: { ...fin, pick: finPick },
     };
+  }
+
+  function refreshPickLabels() {
+    document.querySelectorAll("#figuresGrid .trait-card").forEach((el) => {
+      const f = FIGURES.find((x) => x.id === el.dataset.id);
+      if (f) {
+        const pctEl = el.querySelector(".trait-pct");
+        if (pctEl) pctEl.textContent = getPickPct("figure", f.id, f.pick).toFixed(1) + "%";
+      }
+    });
+    document.querySelectorAll("#accessoriesGrid .trait-card").forEach((el) => {
+      const a = ACCESSORIES.find((x) => x.id === el.dataset.id);
+      if (a) {
+        const pctEl = el.querySelector(".trait-pct");
+        if (pctEl) pctEl.textContent = getPickPct("accessories", a.id, a.pick).toFixed(1) + "%";
+      }
+    });
+    document.querySelectorAll("#themesGrid .theme-btn").forEach((el) => {
+      const t = THEME_LIST.find((x) => x.id === el.dataset.id);
+      if (t) {
+        const subEl = el.querySelector(".theme-sub");
+        if (subEl) subEl.textContent = getPickPct("theme", t.id, t.pick).toFixed(1) + "% pick";
+      }
+    });
+    document.querySelectorAll("#finishesGrid .finish-btn").forEach((el) => {
+      const f = FINISHES.find((x) => x.id === el.dataset.id);
+      if (f) {
+        const subEl = el.querySelector(".theme-sub");
+        if (subEl) subEl.textContent = f.desc + " • " + getPickPct("finish", f.id, f.pick).toFixed(0) + "%";
+      }
+    });
   }
 
   function syncUrlHash() {
@@ -140,7 +306,7 @@
   }
 
   function render() {
-    const rarity = computeRarity();
+    const rarity = computeRarityFor(state);
     window.FBMBlisterRenderer.renderBlisterCard(canvas, state, images, rarity, tilt);
 
     document.getElementById("headerRarityPct").textContent = rarity.pctLabel;
@@ -149,7 +315,6 @@
     document.getElementById("cardPickBadge").textContent = rarity.thm.pick.toFixed(1) + "% pick";
     document.getElementById("finishPickBadge").textContent = rarity.fin.pick.toFixed(1) + "% pick";
 
-    // Update rarity breakdown cards under stage
     const breakdown = document.getElementById("rarityBreakdown");
     const items = [
       { lbl: "Figure", val: rarity.fig.name, pct: rarity.fig.pick },
@@ -170,13 +335,183 @@
       .join("");
   }
 
+  function renderCollectorWall() {
+    const grid = document.getElementById("collectorWallGrid");
+    const countEl = document.getElementById("wallTotalCount");
+    const statusEl = document.getElementById("wallSourceStatus");
+    const dotEl = document.getElementById("wallLiveDot");
+    if (!grid) return;
+
+    countEl.textContent = String(liveTotal);
+    statusEl.textContent = liveConnected ? "LIVE CROWD RARITY SYNCED" : "SHOWCASE WALL • READY TO SEAL";
+    dotEl.classList.toggle("local", !liveConnected);
+
+    const list = wallEntries.map((entry) => {
+      const r = computeRarityFor(entry);
+      const pct = typeof entry.rarityPct === "number" && liveConnected ? entry.rarityPct : r.pct;
+      const tier = entry.tier && liveConnected ? entry.tier : r.tier;
+      return { ...entry, _rarity: { ...r, pct, pctLabel: pct.toFixed(1) + "%", tier } };
+    });
+
+    if (wallSort === "rarest") {
+      list.sort((a, b) => (a._rarity.pct - b._rarity.pct) || ((b.createdAt || 0) - (a.createdAt || 0)));
+    } else {
+      list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
+
+    const visible = list.slice(0, 24);
+    grid.innerHTML = visible
+      .map((item, idx) => {
+        const tierClass =
+          item._rarity.pct <= 1.2 ? "grail" : item._rarity.pct <= 3.2 ? "golden" : item._rarity.pct <= 6.5 ? "rare" : "";
+        return `
+        <article class="wall-card" data-idx="${idx}">
+          <div class="wall-thumb-wrap">
+            <canvas width="270" height="360" data-wall-canvas="${idx}"></canvas>
+          </div>
+          <div class="wall-card-meta">
+            <div class="wall-card-top">
+              <div class="wall-card-name">${escapeHtml(item.name || "MR. TOASTY")}</div>
+              <div class="wall-card-time">${relativeTime(item.createdAt)}</div>
+            </div>
+            <div class="wall-card-sub">${escapeHtml(item.subtitle || "THERAPY TOASTER")}</div>
+            <div class="wall-card-foot">
+              <span class="wall-rarity-badge ${tierClass}">${item._rarity.pctLabel} • ${escapeHtml(item._rarity.tier)}</span>
+              <button type="button" class="wall-remix-btn" data-remix-idx="${idx}">Load / Remix</button>
+            </div>
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    // Render each mini blister card live from its recipe
+    if (assetsLoaded) {
+      visible.forEach((item, idx) => {
+        const miniCanvas = grid.querySelector(`canvas[data-wall-canvas="${idx}"]`);
+        if (!miniCanvas) return;
+        const entryState = {
+          figure: item.figure,
+          accessories: [item.tray1, item.tray2, item.tray3],
+          theme: item.theme,
+          finish: item.finish,
+          name: item.name || "MR. TOASTY",
+          subtitle: item.subtitle || "THERAPY TOASTER",
+          warning: item.warning || "WARNING: EXTRA CRISPY",
+        };
+        window.FBMBlisterRenderer.renderBlisterCard(miniCanvas, entryState, images, item._rarity, { x: 0, y: 0 });
+      });
+    }
+
+    // Bind Load / Remix buttons
+    grid.querySelectorAll(".wall-remix-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = visible[Number(btn.dataset.remixIdx)];
+        if (!item) return;
+        if (FIGURES.some((f) => f.id === item.figure)) state.figure = item.figure;
+        const trays = [item.tray1, item.tray2, item.tray3];
+        if (trays.every((id) => ACCESSORIES.some((a) => a.id === id))) {
+          state.accessories = trays;
+        }
+        if (THEME_LIST.some((t) => t.id === item.theme)) state.theme = item.theme;
+        if (FINISHES.some((f) => f.id === item.finish)) state.finish = item.finish;
+        state.name = (item.name || "MR. TOASTY").slice(0, 18);
+        state.subtitle = (item.subtitle || "THERAPY TOASTER").slice(0, 24);
+        state.warning = (item.warning || "WARNING: EXTRA CRISPY").slice(0, 46);
+        updateUIState();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        showToast(`⚡ Loaded "${state.name}" into studio!`);
+      });
+    });
+  }
+
+  async function fetchLiveWall() {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 5000);
+      const res = await fetch(API_URL, { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (data && data.ok && Array.isArray(data.wall)) {
+        liveConnected = true;
+        liveTotal = Number(data.total || data.wall.length);
+        liveTraitCounts = data.traitCounts || null;
+        wallEntries = data.wall;
+        refreshPickLabels();
+        render();
+        renderCollectorWall();
+      }
+    } catch {
+      // Graceful local fallback already active
+      liveConnected = false;
+      renderCollectorWall();
+    }
+  }
+
+  async function publishCurrentPack() {
+    const btns = [document.getElementById("btnPublish"), document.getElementById("btnPublishWall")].filter(Boolean);
+    btns.forEach((b) => (b.disabled = true));
+
+    const payload = {
+      figure: state.figure,
+      tray1: state.accessories[0],
+      tray2: state.accessories[1],
+      tray3: state.accessories[2],
+      theme: state.theme,
+      finish: state.finish,
+      name: (state.name || "MR. TOASTY").trim(),
+      subtitle: (state.subtitle || "THERAPY TOASTER").trim(),
+      warning: (state.warning || "WARNING: EXTRA CRISPY").trim(),
+    };
+
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 7000);
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: ctrl.signal,
+      });
+      clearTimeout(timer);
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 429) {
+        showToast("⏳ " + (data.error || "Blister press cooling down — try again in a few seconds."));
+        return;
+      }
+      if (!res.ok || !data.ok) throw new Error(data.error || "HTTP " + res.status);
+
+      liveConnected = true;
+      liveTotal = Number(data.total || liveTotal + 1);
+      liveTraitCounts = data.traitCounts || liveTraitCounts;
+      if (Array.isArray(data.wall)) wallEntries = data.wall;
+      refreshPickLabels();
+      render();
+      renderCollectorWall();
+      showToast(`⚡ Sealed "${payload.name}" onto the Live Collector Wall!`);
+      document.getElementById("collectorWallSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch {
+      // Graceful local session fallback when API is offline / not yet deployed
+      const localEntry = {
+        id: "local-" + Date.now().toString(36),
+        ...payload,
+        createdAt: Date.now(),
+      };
+      wallEntries = [localEntry, ...wallEntries].slice(0, 80);
+      liveTotal += 1;
+      renderCollectorWall();
+      showToast(`⚡ Sealed "${payload.name}" to the Collector Wall (local preview)!`);
+      document.getElementById("collectorWallSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    } finally {
+      btns.forEach((b) => (b.disabled = false));
+    }
+  }
+
   function updateUIState() {
-    // Figures active
     document.querySelectorAll("#figuresGrid .trait-card").forEach((el) => {
       el.classList.toggle("active", el.dataset.id === state.figure);
     });
 
-    // Slot tabs & summary
     document.querySelectorAll("#slotTabs .slot-tab").forEach((el) => {
       el.classList.toggle("active", Number(el.dataset.slot) === state.activeSlot);
     });
@@ -202,23 +537,19 @@
       });
     });
 
-    // Accessories grid active for current slot
     const currentAcc = state.accessories[state.activeSlot];
     document.querySelectorAll("#accessoriesGrid .trait-card").forEach((el) => {
       el.classList.toggle("active", el.dataset.id === currentAcc);
     });
 
-    // Themes active
     document.querySelectorAll("#themesGrid .theme-btn").forEach((el) => {
       el.classList.toggle("active", el.dataset.id === state.theme);
     });
 
-    // Finishes active
     document.querySelectorAll("#finishesGrid .finish-btn").forEach((el) => {
       el.classList.toggle("active", el.dataset.id === state.finish);
     });
 
-    // Inputs
     document.getElementById("inputName").value = state.name;
     document.getElementById("inputSubtitle").value = state.subtitle;
     document.getElementById("inputWarning").value = state.warning;
@@ -228,7 +559,7 @@
   }
 
   function buildControls() {
-    // 1. Figures
+    // 1. Figures (12)
     const figGrid = document.getElementById("figuresGrid");
     figGrid.innerHTML = FIGURES.map(
       (f) => `
@@ -240,10 +571,8 @@
     ).join("");
     figGrid.querySelectorAll(".trait-card").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const prevFig = FIGURES.find((f) => f.id === state.figure);
         const nextFig = FIGURES.find((f) => f.id === btn.dataset.id);
         state.figure = btn.dataset.id;
-        // Auto-update name if user hasn't typed a custom non-default title
         if (nextFig && (!state.name || FIGURES.some((f) => f.defaultTitle === state.name.toUpperCase()))) {
           state.name = nextFig.defaultTitle;
         }
@@ -251,7 +580,7 @@
       });
     });
 
-    // 2. Accessories
+    // 2. Accessories (15)
     const accGrid = document.getElementById("accessoriesGrid");
     accGrid.innerHTML = ACCESSORIES.map(
       (a) => `
@@ -275,7 +604,7 @@
       });
     });
 
-    // 3. Themes
+    // 3. Themes (10)
     const themesGrid = document.getElementById("themesGrid");
     const themeDefs = window.FBMBlisterRenderer.THEMES;
     themesGrid.innerHTML = THEME_LIST.map(
@@ -295,7 +624,7 @@
       });
     });
 
-    // 4. Finishes
+    // 4. Finishes (4)
     const finishesGrid = document.getElementById("finishesGrid");
     finishesGrid.innerHTML = FINISHES.map(
       (f) => `
@@ -342,7 +671,6 @@
       const fig = rand(FIGURES);
       state.figure = fig.id;
       state.name = fig.defaultTitle;
-      // Pick 3 distinct random accessories
       const shuffled = [...ACCESSORIES].sort(() => Math.random() - 0.5);
       state.accessories = shuffled.slice(0, 3).map((a) => a.id);
       state.theme = rand(THEME_LIST).id;
@@ -368,8 +696,10 @@
       }
     });
 
+    document.getElementById("btnPublish").addEventListener("click", publishCurrentPack);
+    document.getElementById("btnPublishWall").addEventListener("click", publishCurrentPack);
+
     document.getElementById("btnExport").addEventListener("click", () => {
-      // Render clean zero-tilt export frame first
       const prevX = tilt.x, prevY = tilt.y;
       tilt.x = 0; tilt.y = 0;
       render();
@@ -381,6 +711,15 @@
       tilt.x = prevX; tilt.y = prevY;
       render();
       showToast("⬇ Saved 900×1200 PNG blister card!");
+    });
+
+    // Wall filter tabs
+    document.querySelectorAll(".wall-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        wallSort = tab.dataset.sort;
+        document.querySelectorAll(".wall-tab").forEach((t) => t.classList.toggle("active", t === tab));
+        renderCollectorWall();
+      });
     });
 
     // Interactive pointer tilt + dynamic blister gloss
@@ -426,11 +765,13 @@
     buildControls();
     updateUIState();
     await preloadAssets();
+    assetsLoaded = true;
     if (document.fonts && document.fonts.ready) {
       await document.fonts.ready;
     }
     render();
-    // Expose helper for automated verification & PNG capture
+    renderCollectorWall();
+    fetchLiveWall();
     window.__FBM_READY__ = true;
     window.__FBM_EXPORT_DATAURL__ = () => {
       tilt.x = 0; tilt.y = 0;
