@@ -375,7 +375,7 @@
       render();
       const link = document.createElement("a");
       const slug = (state.name || "mr-toasty").toLowerCase().replace(/[^a-z0-9]+/g, "-");
-      link.download = `fbm-blister-${slug}.png`;
+      link.download = `mr-toastys-blister-pack-${slug}.png`;
       link.href = canvas.toDataURL("image/png");
       link.click();
       tilt.x = prevX; tilt.y = prevY;
