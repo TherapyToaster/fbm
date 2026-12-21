@@ -238,7 +238,11 @@ def build_weapons():
         canvas.alpha_composite(crop, (px, py))
         rel = f"assets/weapons/{tid}.webp"
         save_webp(canvas, os.path.join(ROOT, rel), quality=92)
-        out.append({"id": tid, "name": name, "game": "No Signal Skullz", "src": rel})
+        out.append({"id": tid, "name": name, "game": "No Signal Skullz", "src": rel + "?v=3"})
+    # v3: the atlas cells carry an off-screen stretched-sleeve extension below the
+    # in-game screen bottom; re-extract cleanly (see scripts/fix_weapons_v3.py).
+    import subprocess, sys
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "fix_weapons_v3.py")], check=True)
     return out
 
 

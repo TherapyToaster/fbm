@@ -287,67 +287,67 @@
       "id": "gun-toast",
       "name": "Double-Toast Blaster",
       "game": "No Signal Skullz",
-      "src": "assets/weapons/gun-toast.webp"
+      "src": "assets/weapons/gun-toast.webp?v=3"
     },
     {
       "id": "gun-chicken",
       "name": "Chicken Toaster Cannon",
       "game": "No Signal Skullz",
-      "src": "assets/weapons/gun-chicken.webp"
+      "src": "assets/weapons/gun-chicken.webp?v=3"
     },
     {
       "id": "gun-butter",
       "name": "Double-Butter Blaster",
       "game": "No Signal Skullz",
-      "src": "assets/weapons/gun-butter.webp"
+      "src": "assets/weapons/gun-butter.webp?v=3"
     },
     {
       "id": "gun-knife",
       "name": "Mr. Toasty Butter Knife",
       "game": "No Signal Skullz",
-      "src": "assets/weapons/gun-knife.webp"
+      "src": "assets/weapons/gun-knife.webp?v=3"
     },
     {
       "id": "gun-whisk",
       "name": "Whisk Mixer Cannon",
       "game": "No Signal Skullz",
-      "src": "assets/weapons/gun-whisk.webp"
+      "src": "assets/weapons/gun-whisk.webp?v=3"
     },
     {
       "id": "gun-coil",
       "name": "Dual-Coil Plasma Toaster",
       "game": "No Signal Skullz",
-      "src": "assets/weapons/gun-coil.webp"
+      "src": "assets/weapons/gun-coil.webp?v=3"
     },
     {
       "id": "gun-wire",
       "name": "Spaghetti-Wire Blaster",
       "game": "No Signal Skullz",
-      "src": "assets/weapons/gun-wire.webp"
+      "src": "assets/weapons/gun-wire.webp?v=3"
     },
     {
       "id": "gun-cyber-rifle",
       "name": "Cyber Neon Rifle",
       "game": "No Signal Skullz",
-      "src": "assets/weapons/gun-cyber-rifle.webp"
+      "src": "assets/weapons/gun-cyber-rifle.webp?v=3"
     },
     {
       "id": "gun-shotgun",
       "name": "Gold-Shell Shotgun",
       "game": "No Signal Skullz",
-      "src": "assets/weapons/gun-shotgun.webp"
+      "src": "assets/weapons/gun-shotgun.webp?v=3"
     },
     {
       "id": "gun-railgun",
       "name": "Cyan Railgun",
       "game": "No Signal Skullz",
-      "src": "assets/weapons/gun-railgun.webp"
+      "src": "assets/weapons/gun-railgun.webp?v=3"
     },
     {
       "id": "gun-pulse",
       "name": "Heavy Pulse Rifle",
       "game": "No Signal Skullz",
-      "src": "assets/weapons/gun-pulse.webp"
+      "src": "assets/weapons/gun-pulse.webp?v=3"
     }
   ],
   "toast": [
