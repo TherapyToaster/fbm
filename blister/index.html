@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FBM — Bootleg Blister-Pack Action Figure Maker | Therapy Toaster</title>
+  <meta name="description" content="Free-to-play Therapy Toaster bootleg action figure blister-pack maker. Mix vinyl figures, molded accessories, backing cards, and blister finishes. Export crisp 900x1200 PNGs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23080b12'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='38'>🍞</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">FBM</span>
+        <div class="brand-text">
+          <h1>BLISTER-PACK FIGURE MAKER</h1>
+          <p>THERAPY TOASTER // FREE TO PLAY — NO WALLET</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="rarity-pill" id="headerRarityPill">
+          <span class="rarity-dot"></span>
+          <span id="headerRarityPct">2.4%</span>
+          <span class="rarity-sep">•</span>
+          <span id="headerRarityTier">GOLDEN RARITY</span>
+        </div>
+        <button class="btn btn-secondary" id="btnSurprise" type="button" title="Randomize entire blister pack">
+          <span class="btn-icon">🎲</span> Surprise Me
+        </button>
+        <button class="btn btn-secondary" id="btnShare" type="button" title="Copy shareable link">
+          <span class="btn-icon">🔗</span> Copy Link
+        </button>
+        <button class="btn btn-primary" id="btnExport" type="button" title="Download 900x1200 PNG">
+          <span class="btn-icon">⬇</span> Save PNG
+        </button>
+      </div>
+    </header>
+
+    <main class="studio-grid">
+      <section class="stage-col">
+        <div class="stage-frame" id="stageFrame">
+          <div class="card-tilt-wrap" id="cardTiltWrap">
+            <canvas id="blisterCanvas" width="900" height="1200" aria-label="Blister-pack action figure preview"></canvas>
+          </div>
+          <div class="stage-hint">Move pointer over card for blister gloss tilt • 900×1200 Export Ready</div>
+        </div>
+
+        <div class="rarity-breakdown" id="rarityBreakdown">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+
+      <aside class="controls-col">
+        <div class="panel-section">
+          <div class="section-head">
+            <h2>1. Vinyl Action Figure</h2>
+            <span class="section-badge" id="figPickBadge">14.2% pick</span>
+          </div>
+          <div class="thumb-grid figures-grid" id="figuresGrid"></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-head">
+            <h2>2. Molded Accessories (3 Trays)</h2>
+            <div class="slot-tabs" id="slotTabs" role="tablist">
+              <button class="slot-tab active" data-slot="0" type="button">Tray 1</button>
+              <button class="slot-tab" data-slot="1" type="button">Tray 2</button>
+              <button class="slot-tab" data-slot="2" type="button">Tray 3</button>
+            </div>
+          </div>
+          <div class="slot-summary" id="slotSummary"></div>
+          <div class="thumb-grid accessories-grid" id="accessoriesGrid"></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-head">
+            <h2>3. Backing Card Theme</h2>
+            <span class="section-badge" id="cardPickBadge">18.0% pick</span>
+          </div>
+          <div class="theme-grid" id="themesGrid"></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-head">
+            <h2>4. Blister Shell Finish</h2>
+            <span class="section-badge" id="finishPickBadge">42.0% pick</span>
+          </div>
+          <div class="finish-grid" id="finishesGrid"></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-head">
+            <h2>5. Custom Packaging Copy</h2>
+          </div>
+          <div class="form-stack">
+            <label class="field">
+              <span>Figure Name <small>(max 18 chars)</small></span>
+              <input type="text" id="inputName" maxlength="18" value="MR. TOASTY" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>Series Subtitle <small>(max 24 chars)</small></span>
+              <input type="text" id="inputSubtitle" maxlength="24" value="THERAPY TOASTER" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>Warning Label <small>(max 46 chars)</small></span>
+              <input type="text" id="inputWarning" maxlength="46" value="WARNING: EXTRA CRISPY" autocomplete="off" />
+            </label>
+            <div class="preset-chips" id="warningPresets">
+              <button type="button" class="chip" data-warning="WARNING: EXTRA CRISPY">Extra Crispy</button>
+              <button type="button" class="chip" data-warning="WARNING: 404 NO SIGNAL">404 No Signal</button>
+              <button type="button" class="chip" data-warning="WARNING: CHOKING HAZARD — TOO MUCH BUTTER">Too Much Butter</button>
+              <button type="button" class="chip" data-warning="WARNING: CERTIFIED BOOTLEG GRAIL">Bootleg Grail</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <script src="renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
