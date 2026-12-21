@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FBM — Therapy Toaster Trait Mixer</title>
+  <meta name="description" content="I created the traits. You create the rarity. 100% free-to-play interactive Therapy Toaster trait mixer, collective rarity receipt, PNG/GIF exporter, and live community wall." />
+  <meta property="og:title" content="FBM — Therapy Toaster Trait Mixer" />
+  <meta property="og:description" content="I created the traits. You create the rarity. 100% free to play · No wallet · No mint." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Epilogue:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scan-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand-row">
+      <div class="brand-lockup">
+        <span class="brand-mark">FBM</span>
+        <div class="brand-sub">
+          <span class="brand-universe">THERAPY TOASTER // MR. TOASTY</span>
+          <p class="tagline">I CREATED THE TRAITS. YOU CREATE THE RARITY.</p>
+        </div>
+      </div>
+      <div class="free-pill" role="status">
+        <span class="pulse-dot"></span>
+        100% FREE TO PLAY · NO WALLET · NO MINT
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT COLUMN: LIVE STAGE + RECEIPT + ACTIONS -->
+    <section class="stage-col" aria-label="Toaster Preview and Rarity Receipt">
+      <div class="stage-frame">
+        <div class="stage-hud-top">
+          <span class="hud-chip" id="hud-tier-badge">GOLDEN</span>
+          <span class="hud-chip hud-score" id="hud-score-badge">RARITY 84/100</span>
+        </div>
+        <canvas id="stage-canvas" width="1024" height="1024" aria-label="Live FBM creation preview"></canvas>
+        <div class="stage-flash" id="stage-flash" aria-hidden="true"></div>
+      </div>
+
+      <div class="action-grid">
+        <button type="button" class="btn btn-surprise" id="btn-surprise">
+          <span class="btn-icon">⚡</span> SURPRISE ME
+        </button>
+        <button type="button" class="btn btn-toast" id="btn-toast-open">
+          <span class="btn-icon">🔥</span> TOAST IT → WALL
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-png">
+          SAVE PNG
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-gif">
+          SAVE GIF
+        </button>
+        <button type="button" class="btn btn-secondary btn-wide" id="btn-share">
+          COPY SHARE LINK
+        </button>
+      </div>
+
+      <!-- INLINE TOAST-IT SUBMISSION DRAWER -->
+      <form class="toast-drawer hidden" id="toast-drawer" autocomplete="off">
+        <div class="drawer-head">
+          <span>SEND TO LIVE COMMUNITY WALL</span>
+          <button type="button" class="drawer-close" id="btn-toast-cancel" aria-label="Close">✕</button>
+        </div>
+        <p class="drawer-note">
+          Your mix updates the live crowd rarity percentages for everyone. Free forever—no login or wallet.
+        </p>
+        <div class="drawer-row">
+          <input
+            type="text"
+            id="toast-name"
+            maxlength="28"
+            placeholder="Title or @handle (optional, max 28 chars)"
+            aria-label="Creation title or handle"
+          />
+          <button type="submit" class="btn btn-toast" id="btn-toast-submit">
+            SEND TOAST
+          </button>
+        </div>
+        <div class="drawer-status" id="drawer-status" role="status"></div>
+      </form>
+
+      <!-- RECEIPT PANEL -->
+      <aside class="receipt" aria-label="Live Crowd Rarity Receipt">
+        <div class="receipt-edge">**************************************************</div>
+        <div class="receipt-header">
+          <span class="receipt-title">FBM RARITY RECEIPT</span>
+          <span class="receipt-meta" id="receipt-total">CROWD POOL: -- TOASTS</span>
+        </div>
+        <div class="receipt-divider">- - - - - - - - - - - - - - - - - - - - - - - - -</div>
+
+        <ul class="receipt-lines" id="receipt-lines">
+          <!-- Populated dynamically -->
+        </ul>
+
+        <div class="receipt-divider">- - - - - - - - - - - - - - - - - - - - - - - - -</div>
+        <div class="receipt-summary">
+          <div class="summary-row">
+            <span>COLLECTIVE RARITY SCORE</span>
+            <strong id="receipt-score">-- / 100</strong>
+          </div>
+          <div class="summary-row">
+            <span>TOAST RARITY TIER</span>
+            <strong class="tier-text" id="receipt-tier">--</strong>
+          </div>
+        </div>
+        <div class="tier-meter" aria-hidden="true">
+          <div class="tier-meter-fill" id="tier-meter-fill" style="width: 50%"></div>
+        </div>
+        <div class="tier-scale">
+          <span>BURNT</span>
+          <span>CRISPY</span>
+          <span>TOASTED</span>
+          <span>GOLDEN</span>
+          <span>1-OF-1 PYRITE</span>
+        </div>
+        <div class="receipt-foot" id="receipt-foot">LIVE CROWD SYNCED · FREE TO MIX</div>
+        <div class="receipt-edge">**************************************************</div>
+      </aside>
+    </section>
+
+    <!-- RIGHT COLUMN: TRAIT MENU -->
+    <section class="menu-col" aria-label="Trait Selector Menu">
+      <div class="menu-header">
+        <h2 class="menu-title">TRAIT MENU</h2>
+        <span class="menu-hint">LOWER % = RARER CROWD PICK</span>
+      </div>
+
+      <nav class="cat-tabs" id="cat-tabs" role="tablist" aria-label="Trait categories">
+        <button type="button" class="cat-tab active" data-cat="vessel" role="tab" aria-selected="true">VESSEL</button>
+        <button type="button" class="cat-tab" data-cat="skull" role="tab" aria-selected="false">SKULL</button>
+        <button type="button" class="cat-tab" data-cat="topping" role="tab" aria-selected="false">TOPPINGS</button>
+        <button type="button" class="cat-tab" data-cat="bg" role="tab" aria-selected="false">BACKGROUND</button>
+        <button type="button" class="cat-tab" data-cat="fx" role="tab" aria-selected="false">TOAST &amp; FX</button>
+      </nav>
+
+      <div class="trait-panel" id="trait-panel">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- LIVE COMMUNITY WALL -->
+  <section class="wall-section" id="live-wall" aria-label="Live Community Wall">
+    <div class="wall-header">
+      <div>
+        <h2 class="wall-title">LIVE TOAST WALL</h2>
+        <p class="wall-sub">Click <strong>LOAD / REMIX</strong> on any creation to pull its exact recipe into your toaster.</p>
+      </div>
+      <div class="wall-controls">
+        <button type="button" class="filter-btn active" data-sort="latest">LATEST</button>
+        <button type="button" class="filter-btn" data-sort="rarest">RAREST</button>
+      </div>
+    </div>
+
+    <div class="stats-bar" id="stats-bar">
+      <div class="stat-pill">
+        <span class="stat-label">TOTAL TOASTED</span>
+        <strong class="stat-val" id="stat-total">--</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">RAREST TRAIT</span>
+        <strong class="stat-val stat-cyan" id="stat-rarest">--</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">MOST POPULAR</span>
+        <strong class="stat-val stat-yellow" id="stat-popular">--</strong>
+      </div>
+    </div>
+
+    <div class="wall-grid" id="wall-grid">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>FBM · BUILT IN THE THERAPY TOASTER UNIVERSE · <a href="https://www.therapytoaster.com" target="_blank" rel="noopener">THERAPYTOASTER.COM</a></span>
+  </footer>
+
+  <div class="toast-snackbar" id="snackbar" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
