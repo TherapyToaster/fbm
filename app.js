@@ -1,41 +1,46 @@
-import { renderMix, drawProceduralBg } from './renderer.js';
+import { renderMix, drawProceduralStage } from './renderer.js';
 import { GIFEncoder, quantize, applyPalette } from './vendor/gifenc.esm.js';
 
 const API_BASE = 'https://tt-fbm-toast-d3fc.vercel.app';
 
 const DEFAULT_RECIPE = {
-  bg: 'cyber-grid',
-  vessel: 'cybertruck-steel',
-  skull: 'chrome-skull',
-  topping: 'butter-pat',
+  stage: 'crypt-bone',
+  hero: 'sig-glitch-boss',
+  companion: 'comp-mimic',
+  weapon: 'gun-toast',
   toast: 'golden',
   fx: 'scanlines',
 };
 
 const CAT_LABELS = {
-  vessel: 'VESSEL',
-  skull: 'SKULL',
-  topping: 'TOPPING',
-  bg: 'BG',
+  hero: 'HERO',
+  stage: 'STAGE',
+  weapon: 'WEAPON',
+  companion: 'SIDEKICK',
   toast: 'TOAST',
   fx: 'GLITCH FX',
 };
 
+const GAME_SHORT = {
+  'Toasty Crypt': 'CRYPT',
+  'No Signal Skullz': 'SIGNAL',
+  'Toasty Bros': 'BROS',
+  Any: 'ANY',
+};
+
 let manifest = null;
 let recipe = { ...DEFAULT_RECIPE };
-let activeTab = 'vessel';
+let activeTab = 'hero';
 let wallSort = 'latest';
 let stats = null;
 let wallEntries = [];
 let apiOnline = false;
 
-// Animation state
 let animTime = 0;
 let popVel = 0;
-let popPos = 0; // 0 = resting, >0 = pushed inside toaster slot
+let popPos = 0;
 let lastFrameMs = 0;
 
-// DOM refs
 const stageCanvas = document.getElementById('stage-canvas');
 const stageCtx = stageCanvas.getContext('2d');
 const stageFlash = document.getElementById('stage-flash');
@@ -66,10 +71,10 @@ function showSnack(msg) {
 }
 
 function triggerPopAnimation() {
-  popPos = 195; // push skull deep into toaster slot
-  popVel = -26; // spring launch upward!
+  popPos = -48;
+  popVel = 14;
   stageFlash.classList.add('pop');
-  setTimeout(() => stageFlash.classList.remove('pop'), 220);
+  setTimeout(() => stageFlash.classList.remove('pop'), 200);
 }
 
 function tierForScore(score) {
@@ -81,7 +86,7 @@ function tierForScore(score) {
 }
 
 function scoreLocalRecipe(r, currentStats) {
-  const cats = ['bg', 'vessel', 'skull', 'topping', 'toast', 'fx'];
+  const cats = ['stage', 'hero', 'companion', 'weapon', 'toast', 'fx'];
   const total = Math.max(1, (currentStats && currentStats.totalToasts) || 1);
   let sumRarity = 0;
   for (const cat of cats) {
@@ -104,10 +109,9 @@ function getTraitPct(cat, id) {
   return typeof v === 'number' ? v : 0;
 }
 
-// URL Recipe Sharing (?r=bg.vessel.skull.topping.toast.fx)
 function encodeRecipeUrl(r) {
   const url = new URL(window.location.href);
-  url.searchParams.set('r', [r.bg, r.vessel, r.skull, r.topping, r.toast, r.fx].join('.'));
+  url.searchParams.set('r', [r.stage, r.hero, r.companion, r.weapon, r.toast, r.fx].join('.'));
   return url.toString();
 }
 
@@ -117,7 +121,7 @@ function loadRecipeFromUrl() {
   if (!packed || !manifest) return;
   const parts = packed.split('.');
   if (parts.length !== 6) return;
-  const keys = ['bg', 'vessel', 'skull', 'topping', 'toast', 'fx'];
+  const keys = ['stage', 'hero', 'companion', 'weapon', 'toast', 'fx'];
   const next = { ...recipe };
   keys.forEach((k, idx) => {
     if (manifest[k] && manifest[k].some((x) => x.id === parts[idx])) {
@@ -127,19 +131,18 @@ function loadRecipeFromUrl() {
   recipe = next;
 }
 
-// Seeded local fallback if API is offline
 function buildFallbackState() {
-  const saved = localStorage.getItem('fbm_fallback_wall_v1');
+  const saved = localStorage.getItem('fbm_fallback_wall_v2');
   const seedWall = saved
     ? JSON.parse(saved)
     : [
-        { id: 'local-1', name: 'MR. TOASTY OG', recipe: { ...DEFAULT_RECIPE }, createdAt: Date.now() - 3600000 },
-        { id: 'local-2', name: '$1800 PYRITE KING', recipe: { bg: 'proc-pyrite-shimmer', vessel: 'pyrite-gold', skull: 'pyrite-skull', topping: 'pyrite-crown', toast: 'golden', fx: 'pyrite-sparkle' }, createdAt: Date.now() - 1800000 },
-        { id: 'local-3', name: 'FAT COTY MIDNIGHT', recipe: { bg: 'proc-therapy-diner', vessel: 'neon-crt', skull: 'fat-coty', topping: 'pizza-slice', toast: 'light', fx: 'vhs-tracking' }, createdAt: Date.now() - 900000 },
+        { id: 'local-1', name: '404 CRYPT RAID', recipe: { ...DEFAULT_RECIPE }, createdAt: Date.now() - 3600000 },
+        { id: 'local-2', name: 'WORLD 1-1 GRAND TOASTER', recipe: { stage: 'bros-overworld', hero: 'bros-grand-toaster', companion: 'comp-bros-launcher', weapon: 'gun-chicken', toast: 'raw', fx: 'none' }, createdAt: Date.now() - 1800000 },
+        { id: 'local-3', name: 'ROCKET FAT COTY', recipe: { stage: 'sig-neon-skull', hero: 'sig-fat-coty', companion: 'comp-wolf', weapon: 'gun-butter', toast: 'light', fx: 'vhs-tracking' }, createdAt: Date.now() - 900000 },
       ];
   const counts = {};
   const pcts = {};
-  const cats = ['bg', 'vessel', 'skull', 'topping', 'toast', 'fx'];
+  const cats = ['stage', 'hero', 'companion', 'weapon', 'toast', 'fx'];
   cats.forEach((c) => {
     counts[c] = {};
     pcts[c] = {};
@@ -205,7 +208,7 @@ function updateReceipt() {
   tierMeterFill.style.width = `${Math.max(6, Math.min(100, score))}%`;
   receiptTotal.textContent = `CROWD POOL: ${(stats && stats.totalToasts) || 0} TOASTS`;
 
-  const cats = ['vessel', 'skull', 'topping', 'bg', 'toast', 'fx'];
+  const cats = ['hero', 'stage', 'weapon', 'companion', 'toast', 'fx'];
   receiptLines.innerHTML = cats
     .map((cat) => {
       const id = recipe[cat];
@@ -286,32 +289,32 @@ function renderTraitPanel() {
   }
 
   const items = manifest[activeTab] || [];
-  const isBg = activeTab === 'bg';
+  const isStage = activeTab === 'stage';
   const cardsHtml = items
     .map((item) => {
       const active = recipe[activeTab] === item.id ? 'active' : '';
       const pct = getTraitPct(activeTab, item.id);
       const rareCls = pct <= 10 ? 'rare' : '';
+      const gameTag = GAME_SHORT[item.game] || '';
 
       let thumbInner = '';
-      if (activeTab === 'vessel') {
-        thumbInner = `<img src="${item.front}" alt="${escapeHtml(item.name)}" loading="lazy" />`;
-      } else if (activeTab === 'bg') {
+      if (isStage) {
         if (item.type === 'image') {
-          thumbInner = `<img src="${item.src}" alt="${escapeHtml(item.name)}" loading="lazy" />`;
+          thumbInner = `<img src="${item.src}" alt="${escapeHtml(item.name)}" loading="lazy" class="pixelated" />`;
         } else {
-          thumbInner = `<canvas width="128" height="128" data-proc-bg="${item.id}"></canvas>`;
+          thumbInner = `<canvas width="128" height="128" data-proc-stage="${item.id}"></canvas>`;
         }
       } else if (item.src) {
-        thumbInner = `<img src="${item.src}" alt="${escapeHtml(item.name)}" loading="lazy" />`;
+        thumbInner = `<img src="${item.src}" alt="${escapeHtml(item.name)}" loading="lazy" class="pixelated" />`;
       } else {
-        thumbInner = `<span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--muted)">RAW</span>`;
+        thumbInner = `<span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--muted)">NONE</span>`;
       }
 
       return `
         <button type="button" class="trait-card ${active}" data-cat="${activeTab}" data-id="${item.id}">
-          <div class="trait-thumb ${isBg ? 'bg-cover' : ''}">
+          <div class="trait-thumb ${isStage ? 'bg-cover' : ''}">
             ${thumbInner}
+            ${gameTag && gameTag !== 'ANY' ? `<span class="game-pill">${gameTag}</span>` : ''}
             <span class="trait-badge ${rareCls}">${pct.toFixed(1)}%</span>
           </div>
           <span class="trait-name">${escapeHtml(item.name)}</span>
@@ -322,10 +325,9 @@ function renderTraitPanel() {
 
   traitPanel.innerHTML = `<div class="trait-grid">${cardsHtml}</div>`;
 
-  // Paint procedural background thumbnails
-  traitPanel.querySelectorAll('canvas[data-proc-bg]').forEach((c) => {
+  traitPanel.querySelectorAll('canvas[data-proc-stage]').forEach((c) => {
     const cctx = c.getContext('2d');
-    drawProceduralBg(cctx, c.dataset.procBg, c.width, 1.4);
+    drawProceduralStage(cctx, c.dataset.procStage, c.width, 1.4);
   });
 }
 
@@ -358,7 +360,7 @@ function renderWall() {
         <div class="wall-body">
           <div class="wall-name" title="${escapeHtml(entry.name)}">${escapeHtml(entry.name)}</div>
           <div class="wall-meta">
-            <span>${escapeHtml(traitName('skull', entry.recipe.skull))}</span>
+            <span>${escapeHtml(traitName('hero', entry.recipe.hero))}</span>
             <span>${formatAgo(entry.createdAt)}</span>
           </div>
           <button type="button" class="btn btn-remix" data-remix-idx="${idx}">LOAD / REMIX</button>
@@ -368,7 +370,6 @@ function renderWall() {
     )
     .join('');
 
-  // Render crisp thumbnails directly from recipe IDs (zero heavy image storage!)
   wallGrid.querySelectorAll('canvas[data-wall-idx]').forEach((c) => {
     const idx = Number(c.dataset.wallIdx);
     const entry = entries[idx];
@@ -386,19 +387,18 @@ function renderWall() {
       updateReceipt();
       renderTraitPanel();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      showSnack(`Loaded "${entry.name}" into your toaster!`);
+      showSnack(`Loaded "${entry.name}" into your mixer!`);
     });
   });
 }
 
-// Actions
 function surpriseMe() {
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)].id;
   recipe = {
-    bg: pick(manifest.bg),
-    vessel: pick(manifest.vessel),
-    skull: pick(manifest.skull),
-    topping: pick(manifest.topping),
+    stage: pick(manifest.stage),
+    hero: pick(manifest.hero),
+    companion: pick(manifest.companion),
+    weapon: pick(manifest.weapon),
     toast: pick(manifest.toast),
     fx: pick(manifest.fx),
   };
@@ -414,7 +414,7 @@ async function savePng() {
   const octx = off.getContext('2d');
   await renderMix(octx, manifest, recipe, { size: 1024, time: animTime, popOffset: 0 });
   const link = document.createElement('a');
-  link.download = `fbm-${recipe.vessel}-${recipe.skull}.png`;
+  link.download = `fbm-${recipe.hero}-${recipe.stage}.png`;
   link.href = off.toDataURL('image/png');
   link.click();
   showSnack('Saved 1024×1024 PNG!');
@@ -436,9 +436,7 @@ async function saveGif() {
     const gif = GIFEncoder();
     for (let i = 0; i < frames; i++) {
       const t = i * 0.25;
-      // Subtle gentle bounce on frame 0-2 + continuous FX/steam loop
-      const bounce = i === 0 ? 18 : i === 1 ? 6 : 0;
-      await renderMix(octx, manifest, recipe, { size, time: t, popOffset: bounce });
+      await renderMix(octx, manifest, recipe, { size, time: t, popOffset: 0 });
       const { data } = octx.getImageData(0, 0, size, size);
       const palette = quantize(data, 256);
       const index = applyPalette(data, palette);
@@ -449,7 +447,7 @@ async function saveGif() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `fbm-${recipe.vessel}-${recipe.skull}.gif`;
+    a.download = `fbm-${recipe.hero}-${recipe.stage}.gif`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
     showSnack('Exported animated GIF!');
@@ -505,15 +503,14 @@ async function submitToast(e) {
     renderWall();
     showSnack(`Toasted "${data.entry.name}" — ${data.entry.tier} (${data.entry.rarityScore}/100)!`);
   } catch {
-    // Graceful local fallback
-    const saved = JSON.parse(localStorage.getItem('fbm_fallback_wall_v1') || '[]');
+    const saved = JSON.parse(localStorage.getItem('fbm_fallback_wall_v2') || '[]');
     const localEntry = {
       id: 'local-' + Date.now(),
       name: (name || 'ANONYMOUS TOASTER').slice(0, 28),
       recipe: { ...recipe },
       createdAt: Date.now(),
     };
-    localStorage.setItem('fbm_fallback_wall_v1', JSON.stringify([localEntry, ...saved].slice(0, 40)));
+    localStorage.setItem('fbm_fallback_wall_v2', JSON.stringify([localEntry, ...saved].slice(0, 40)));
     const fb = buildFallbackState();
     stats = fb.stats;
     wallEntries = fb.wall;
@@ -527,22 +524,20 @@ async function submitToast(e) {
   }
 }
 
-// Smooth ~10 FPS animation loop
 function startLoop() {
   const tick = (now) => {
     requestAnimationFrame(tick);
     if (!manifest) return;
     const dt = now - lastFrameMs;
-    if (dt < 95) return; // ~10.5 fps smooth arcade cadence
+    if (dt < 95) return;
     lastFrameMs = now;
     animTime += dt / 1000;
 
-    // Spring physics for skull pop-up
-    if (popPos > 0.5 || Math.abs(popVel) > 0.5) {
+    if (Math.abs(popPos) > 0.5 || Math.abs(popVel) > 0.5) {
       const k = 0.28;
       const damp = 0.62;
       popVel = (popVel - popPos * k) * damp;
-      popPos = Math.max(-14, popPos + popVel);
+      popPos += popVel;
       if (Math.abs(popPos) < 0.8 && Math.abs(popVel) < 0.8) {
         popPos = 0;
         popVel = 0;
@@ -558,7 +553,6 @@ function startLoop() {
   requestAnimationFrame(tick);
 }
 
-// Event bindings
 catTabs.addEventListener('click', (e) => {
   const btn = e.target.closest('.cat-tab');
   if (!btn) return;
@@ -577,7 +571,7 @@ traitPanel.addEventListener('click', (e) => {
   const id = card.dataset.id;
   if (recipe[cat] === id) return;
   recipe[cat] = id;
-  if (cat === 'skull' || cat === 'vessel') triggerPopAnimation();
+  if (cat === 'hero' || cat === 'weapon') triggerPopAnimation();
   updateReceipt();
   renderTraitPanel();
 });
@@ -604,7 +598,6 @@ document.querySelectorAll('.filter-btn').forEach((btn) => {
   });
 });
 
-// Boot
 async function init() {
   const res = await fetch('assets/traits.json');
   manifest = await res.json();

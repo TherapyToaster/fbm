@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FBM — Therapy Toaster Trait Mixer</title>
-  <meta name="description" content="I created the traits. You create the rarity. 100% free-to-play interactive Therapy Toaster trait mixer, collective rarity receipt, PNG/GIF exporter, and live community wall." />
+  <meta name="description" content="I created the traits. You create the rarity. 100% free-to-play trait mixer built from Mr. Toasty's Crypt, No Signal Skullz, and Toasty Bros." />
   <meta property="og:title" content="FBM — Therapy Toaster Trait Mixer" />
   <meta property="og:description" content="I created the traits. You create the rarity. 100% free to play · No wallet · No mint." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,7 +20,7 @@
       <div class="brand-lockup">
         <span class="brand-mark">FBM</span>
         <div class="brand-sub">
-          <span class="brand-universe">THERAPY TOASTER // MR. TOASTY</span>
+          <span class="brand-universe">CRYPT × NO SIGNAL SKULLZ × TOASTY BROS</span>
           <p class="tagline">I CREATED THE TRAITS. YOU CREATE THE RARITY.</p>
         </div>
       </div>
@@ -33,7 +33,7 @@
 
   <main class="workspace">
     <!-- LEFT COLUMN: LIVE STAGE + RECEIPT + ACTIONS -->
-    <section class="stage-col" aria-label="Toaster Preview and Rarity Receipt">
+    <section class="stage-col" aria-label="Arcade Scene Preview and Rarity Receipt">
       <div class="stage-frame">
         <div class="stage-hud-top">
           <span class="hud-chip" id="hud-tier-badge">GOLDEN</span>
@@ -94,9 +94,7 @@
         </div>
         <div class="receipt-divider">- - - - - - - - - - - - - - - - - - - - - - - - -</div>
 
-        <ul class="receipt-lines" id="receipt-lines">
-          <!-- Populated dynamically -->
-        </ul>
+        <ul class="receipt-lines" id="receipt-lines"></ul>
 
         <div class="receipt-divider">- - - - - - - - - - - - - - - - - - - - - - - - -</div>
         <div class="receipt-summary">
@@ -132,16 +130,14 @@
       </div>
 
       <nav class="cat-tabs" id="cat-tabs" role="tablist" aria-label="Trait categories">
-        <button type="button" class="cat-tab active" data-cat="vessel" role="tab" aria-selected="true">VESSEL</button>
-        <button type="button" class="cat-tab" data-cat="skull" role="tab" aria-selected="false">SKULL</button>
-        <button type="button" class="cat-tab" data-cat="topping" role="tab" aria-selected="false">TOPPINGS</button>
-        <button type="button" class="cat-tab" data-cat="bg" role="tab" aria-selected="false">BACKGROUND</button>
+        <button type="button" class="cat-tab active" data-cat="hero" role="tab" aria-selected="true">HERO / BOSS</button>
+        <button type="button" class="cat-tab" data-cat="stage" role="tab" aria-selected="false">STAGE</button>
+        <button type="button" class="cat-tab" data-cat="weapon" role="tab" aria-selected="false">WEAPON</button>
+        <button type="button" class="cat-tab" data-cat="companion" role="tab" aria-selected="false">COMPANION</button>
         <button type="button" class="cat-tab" data-cat="fx" role="tab" aria-selected="false">TOAST &amp; FX</button>
       </nav>
 
-      <div class="trait-panel" id="trait-panel">
-        <!-- Populated dynamically -->
-      </div>
+      <div class="trait-panel" id="trait-panel"></div>
     </section>
   </main>
 
@@ -150,7 +146,7 @@
     <div class="wall-header">
       <div>
         <h2 class="wall-title">LIVE TOAST WALL</h2>
-        <p class="wall-sub">Click <strong>LOAD / REMIX</strong> on any creation to pull its exact recipe into your toaster.</p>
+        <p class="wall-sub">Click <strong>LOAD / REMIX</strong> on any creation to pull its exact recipe into your mixer.</p>
       </div>
       <div class="wall-controls">
         <button type="button" class="filter-btn active" data-sort="latest">LATEST</button>
@@ -173,13 +169,11 @@
       </div>
     </div>
 
-    <div class="wall-grid" id="wall-grid">
-      <!-- Populated dynamically -->
-    </div>
+    <div class="wall-grid" id="wall-grid"></div>
   </section>
 
   <footer class="site-footer">
-    <span>FBM · BUILT IN THE THERAPY TOASTER UNIVERSE · <a href="https://www.therapytoaster.com" target="_blank" rel="noopener">THERAPYTOASTER.COM</a></span>
+    <span>FBM · REAL GAME ART FROM MR. TOASTY'S CRYPT, NO SIGNAL SKULLZ &amp; TOASTY BROS · <a href="https://www.therapytoaster.com" target="_blank" rel="noopener">THERAPYTOASTER.COM</a></span>
   </footer>
 
   <div class="toast-snackbar" id="snackbar" role="status" aria-live="polite"></div>

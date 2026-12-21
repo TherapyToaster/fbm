@@ -1,4 +1,4 @@
-// FBM Live Wall & Crowd Rarity Backend Core (Vercel Blob storage, zero PII kept)
+// FBM v2 Live Wall & Crowd Rarity Backend Core (Crypt × No Signal Skullz × Toasty Bros)
 import { put, head } from '@vercel/blob';
 import crypto from 'node:crypto';
 
@@ -6,7 +6,7 @@ export const MAX_WALL = 200;
 export const IP_GAP_MS = 10 * 1000;
 export const GLOBAL_GAP_MS = 1200;
 
-const STATE_KEY = 'fbm/state-v1.json';
+const STATE_KEY = 'fbm/state-v2.json';
 
 const ALLOW_ORIGINS = [
   /^https:\/\/therapytoaster\.github\.io$/,
@@ -16,23 +16,27 @@ const ALLOW_ORIGINS = [
 ];
 
 export const VALID_TRAITS = {
-  bg: [
-    'cyber-grid', 'bruised-dusk', 'midnight-server', 'red-room', 'chapel-gold', 'desert-dusk',
-    'proc-neon-arcade', 'proc-dead-signal', 'proc-chrome-void', 'proc-pyrite-shimmer', 'proc-mars-horizon', 'proc-therapy-diner',
+  stage: [
+    'bros-overworld', 'bros-diner', 'crypt-bone', 'crypt-furnace',
+    'sig-poster', 'sig-aesthetic', 'sig-glitch-wall', 'sig-neon-skull',
+    'sig-pop-skullz', 'sig-red-skullz', 'sig-thermal', 'proc-dead-signal',
   ],
-  vessel: [
-    'classic-chrome', 'cybertruck-steel', 'pyrite-gold', 'neon-crt', 'dead-signal',
-    'burnt-diner', 'toxic-uv', 'retro-mint', 'rosegold-deluxe',
+  hero: [
+    'sig-glitch-boss', 'sig-glitch2', 'sig-toasty-boss', 'sig-fat-coty',
+    'sig-toaster-van', 'sig-nitm', 'sig-blankey', 'sig-triggered',
+    'sig-burnt-toast', 'sig-toaster-bot', 'sig-winged-skull', 'sig-pyrite-knight',
+    'sig-watcher-crt', 'crypt-toasty', 'crypt-butter', 'crypt-glitch',
+    'bros-mr-toasty', 'bros-grand-toaster',
   ],
-  skull: [
-    'chrome-skull', 'pyrite-skull', 'winged-skull', 'quartz-crown', 'hematite-crown',
-    'lowpoly-black', 'midas-toasty', 'cobalt-core', 'crimson-cyborg', 'neon-flamingo',
-    'toxic-ooze', 'ultraviolet-wraith', 'charred-skull', 'kintsugi-skull', 'plush-toasty', 'fat-coty',
+  companion: [
+    'none', 'comp-mimic', 'comp-wolf', 'comp-raccoon', 'comp-hivelet',
+    'comp-moonling', 'comp-colacan', 'comp-bomber', 'comp-nugget',
+    'comp-crypt-pyrite', 'comp-bros-launcher', 'comp-bros-mimic', 'comp-bros-butter',
   ],
-  topping: [
-    'none', 'butter-pat', 'burnt-jam', 'pyrite-crown', 'laser-eyes', 'dead-antenna',
-    'neon-halo', 'm1-helmet', 'crown-thorns', 'cheeseburger', 'pizza-slice',
-    'loaded-taco', 'arcade-fries', 'starship-mars',
+  weapon: [
+    'none', 'gun-toast', 'gun-chicken', 'gun-butter', 'gun-knife',
+    'gun-whisk', 'gun-coil', 'gun-wire', 'gun-cyber-rifle',
+    'gun-shotgun', 'gun-railgun', 'gun-pulse',
   ],
   toast: ['raw', 'light', 'golden', 'extra-crispy', 'burnt', 'nuclear-ash'],
   fx: ['none', 'scanlines', 'rgb-split', 'vhs-tracking', 'pyrite-sparkle', 'neon-pulse'],
@@ -141,52 +145,52 @@ export function createSeedState() {
   const now = Date.now();
   const seeds = [
     {
-      id: 'seed-01',
-      name: 'MR. TOASTY OG',
-      recipe: { bg: 'cyber-grid', vessel: 'classic-chrome', skull: 'chrome-skull', topping: 'butter-pat', toast: 'golden', fx: 'scanlines' },
-      createdAt: now - 1000 * 60 * 95,
+      id: 'v2-seed-01',
+      name: '404 CRYPT RAID',
+      recipe: { stage: 'crypt-bone', hero: 'sig-glitch-boss', companion: 'comp-mimic', weapon: 'gun-toast', toast: 'golden', fx: 'scanlines' },
+      createdAt: now - 1000 * 60 * 90,
     },
     {
-      id: 'seed-02',
-      name: 'CYBER TOAST 2026',
-      recipe: { bg: 'proc-mars-horizon', vessel: 'cybertruck-steel', skull: 'crimson-cyborg', topping: 'starship-mars', toast: 'extra-crispy', fx: 'neon-pulse' },
-      createdAt: now - 1000 * 60 * 80,
+      id: 'v2-seed-02',
+      name: 'WORLD 1-1 GRAND TOASTER',
+      recipe: { stage: 'bros-overworld', hero: 'bros-grand-toaster', companion: 'comp-bros-launcher', weapon: 'gun-chicken', toast: 'raw', fx: 'none' },
+      createdAt: now - 1000 * 60 * 75,
     },
     {
-      id: 'seed-03',
-      name: '$1800 PYRITE KING',
-      recipe: { bg: 'proc-pyrite-shimmer', vessel: 'pyrite-gold', skull: 'pyrite-skull', topping: 'pyrite-crown', toast: 'golden', fx: 'pyrite-sparkle' },
-      createdAt: now - 1000 * 60 * 65,
+      id: 'v2-seed-03',
+      name: 'ROCKET FAT COTY',
+      recipe: { stage: 'sig-neon-skull', hero: 'sig-fat-coty', companion: 'comp-wolf', weapon: 'gun-butter', toast: 'light', fx: 'vhs-tracking' },
+      createdAt: now - 1000 * 60 * 60,
     },
     {
-      id: 'seed-04',
-      name: 'FAT COTY MIDNIGHT SLICE',
-      recipe: { bg: 'proc-therapy-diner', vessel: 'neon-crt', skull: 'fat-coty', topping: 'pizza-slice', toast: 'light', fx: 'vhs-tracking' },
-      createdAt: now - 1000 * 60 * 50,
+      id: 'v2-seed-04',
+      name: 'CRYPT TOASTY RAILGUN',
+      recipe: { stage: 'crypt-furnace', hero: 'crypt-toasty', companion: 'comp-crypt-pyrite', weapon: 'gun-railgun', toast: 'extra-crispy', fx: 'pyrite-sparkle' },
+      createdAt: now - 1000 * 60 * 48,
     },
     {
-      id: 'seed-05',
-      name: 'DEAD SIGNAL 404',
-      recipe: { bg: 'proc-dead-signal', vessel: 'dead-signal', skull: 'winged-skull', topping: 'laser-eyes', toast: 'burnt', fx: 'rgb-split' },
-      createdAt: now - 1000 * 60 * 35,
+      id: 'v2-seed-05',
+      name: 'CYBERTRUCK TOASTER VAN',
+      recipe: { stage: 'bros-diner', hero: 'sig-toaster-van', companion: 'comp-bros-butter', weapon: 'gun-knife', toast: 'golden', fx: 'neon-pulse' },
+      createdAt: now - 1000 * 60 * 34,
     },
     {
-      id: 'seed-06',
-      name: 'GLITCH PLUSHIE',
-      recipe: { bg: 'proc-neon-arcade', vessel: 'toxic-uv', skull: 'plush-toasty', topping: 'dead-antenna', toast: 'raw', fx: 'rgb-split' },
-      createdAt: now - 1000 * 60 * 22,
+      id: 'v2-seed-06',
+      name: 'NO SIGNAL 404 HORROR',
+      recipe: { stage: 'proc-dead-signal', hero: 'sig-glitch2', companion: 'comp-bomber', weapon: 'gun-coil', toast: 'nuclear-ash', fx: 'rgb-split' },
+      createdAt: now - 1000 * 60 * 21,
     },
     {
-      id: 'seed-07',
-      name: 'DINER JAM SPECIAL',
-      recipe: { bg: 'red-room', vessel: 'burnt-diner', skull: 'charred-skull', topping: 'burnt-jam', toast: 'nuclear-ash', fx: 'scanlines' },
-      createdAt: now - 1000 * 60 * 12,
+      id: 'v2-seed-07',
+      name: 'BURNT DINER MONSTER',
+      recipe: { stage: 'sig-red-skullz', hero: 'sig-burnt-toast', companion: 'comp-raccoon', weapon: 'gun-shotgun', toast: 'burnt', fx: 'scanlines' },
+      createdAt: now - 1000 * 60 * 11,
     },
     {
-      id: 'seed-08',
-      name: 'THERAPY HOUR MINT',
-      recipe: { bg: 'chapel-gold', vessel: 'retro-mint', skull: 'kintsugi-skull', topping: 'neon-halo', toast: 'golden', fx: 'pyrite-sparkle' },
-      createdAt: now - 1000 * 60 * 4,
+      id: 'v2-seed-08',
+      name: 'YELLOW BLANKEY RAGE',
+      recipe: { stage: 'sig-aesthetic', hero: 'sig-blankey', companion: 'comp-colacan', weapon: 'gun-whisk', toast: 'golden', fx: 'pyrite-sparkle' },
+      createdAt: now - 1000 * 60 * 3,
     },
   ];
 
@@ -211,7 +215,7 @@ export function createSeedState() {
     }));
 
   return {
-    v: 1,
+    v: 2,
     updatedAt: now,
     totalToasts: seeds.length,
     counts,

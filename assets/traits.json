@@ -1,298 +1,360 @@
 {
-  "version": 1,
+  "version": 2,
   "canvasSize": 1024,
-  "bg": [
+  "stage": [
     {
-      "id": "cyber-grid",
-      "name": "Cyber Grid",
+      "id": "bros-overworld",
+      "name": "Toasty Bros: World 1-1",
+      "game": "Toasty Bros",
       "type": "image",
-      "src": "assets/bg/cyber-grid.webp"
+      "src": "assets/stages/bros-overworld.webp"
     },
     {
-      "id": "bruised-dusk",
-      "name": "Bruised Dusk",
+      "id": "bros-diner",
+      "name": "Toasty Bros: Midnight Diner",
+      "game": "Toasty Bros",
       "type": "image",
-      "src": "assets/bg/bruised-dusk.webp"
+      "src": "assets/stages/bros-diner.webp"
     },
     {
-      "id": "midnight-server",
-      "name": "Midnight Server",
+      "id": "crypt-bone",
+      "name": "Toasty Crypt: Bone Hall",
+      "game": "Toasty Crypt",
       "type": "image",
-      "src": "assets/bg/midnight-server.webp"
+      "src": "assets/stages/crypt-bone.webp"
     },
     {
-      "id": "red-room",
-      "name": "Red Room",
+      "id": "crypt-furnace",
+      "name": "Toasty Crypt: Burnt Vault",
+      "game": "Toasty Crypt",
       "type": "image",
-      "src": "assets/bg/red-room.webp"
+      "src": "assets/stages/crypt-furnace.webp"
     },
     {
-      "id": "chapel-gold",
-      "name": "Gold Chapel",
+      "id": "sig-poster",
+      "name": "No Signal 404 Arena",
+      "game": "No Signal Skullz",
       "type": "image",
-      "src": "assets/bg/chapel-gold.webp"
+      "src": "assets/stages/sig-poster.webp"
     },
     {
-      "id": "desert-dusk",
-      "name": "Desert Heat",
+      "id": "sig-aesthetic",
+      "name": "Aesthetic Overload",
+      "game": "No Signal Skullz",
       "type": "image",
-      "src": "assets/bg/desert-dusk.webp"
+      "src": "assets/stages/sig-aesthetic.webp"
     },
     {
-      "id": "proc-neon-arcade",
-      "name": "Neon Arcade Grid",
-      "type": "procedural"
+      "id": "sig-glitch-wall",
+      "name": "Glitch Portrait Room",
+      "game": "No Signal Skullz",
+      "type": "image",
+      "src": "assets/stages/sig-glitch-wall.webp"
+    },
+    {
+      "id": "sig-neon-skull",
+      "name": "Neon Skull Grid",
+      "game": "No Signal Skullz",
+      "type": "image",
+      "src": "assets/stages/sig-neon-skull.webp"
+    },
+    {
+      "id": "sig-pop-skullz",
+      "name": "Pop Skullz Wall",
+      "game": "No Signal Skullz",
+      "type": "image",
+      "src": "assets/stages/sig-pop-skullz.webp"
+    },
+    {
+      "id": "sig-red-skullz",
+      "name": "Red Signal Chamber",
+      "game": "No Signal Skullz",
+      "type": "image",
+      "src": "assets/stages/sig-red-skullz.webp"
+    },
+    {
+      "id": "sig-thermal",
+      "name": "Thermal Signal",
+      "game": "No Signal Skullz",
+      "type": "image",
+      "src": "assets/stages/sig-thermal.webp"
     },
     {
       "id": "proc-dead-signal",
-      "name": "Dead Signal Static",
-      "type": "procedural"
-    },
-    {
-      "id": "proc-chrome-void",
-      "name": "Chrome Void",
-      "type": "procedural"
-    },
-    {
-      "id": "proc-pyrite-shimmer",
-      "name": "Pyrite Shimmer",
-      "type": "procedural"
-    },
-    {
-      "id": "proc-mars-horizon",
-      "name": "Mars Horizon",
-      "type": "procedural"
-    },
-    {
-      "id": "proc-therapy-diner",
-      "name": "Therapy Diner",
+      "name": "Dead Signal 404 CRT",
+      "game": "No Signal Skullz",
       "type": "procedural"
     }
   ],
-  "vessel": [
+  "hero": [
     {
-      "id": "classic-chrome",
-      "name": "Classic Chrome",
-      "back": "assets/vessels/classic-chrome-back.webp",
-      "front": "assets/vessels/classic-chrome-front.webp",
-      "accent": "#ff3a3a"
+      "id": "sig-glitch-boss",
+      "name": "404 Glitch Boss",
+      "game": "No Signal Skullz",
+      "src": "assets/heroes/sig-glitch-boss.webp"
     },
     {
-      "id": "cybertruck-steel",
-      "name": "Cybertruck Stainless",
-      "back": "assets/vessels/cybertruck-steel-back.webp",
-      "front": "assets/vessels/cybertruck-steel-front.webp",
-      "accent": "#00e5ff"
+      "id": "sig-glitch2",
+      "name": "Static Horror 404",
+      "game": "No Signal Skullz",
+      "src": "assets/heroes/sig-glitch2.webp"
     },
     {
-      "id": "pyrite-gold",
-      "name": "Pyrite Gold",
-      "back": "assets/vessels/pyrite-gold-back.webp",
-      "front": "assets/vessels/pyrite-gold-front.webp",
-      "accent": "#ffd400"
+      "id": "sig-toasty-boss",
+      "name": "Mr. Toasty Hoodie",
+      "game": "No Signal Skullz",
+      "src": "assets/heroes/sig-toasty-boss.webp"
     },
     {
-      "id": "neon-crt",
-      "name": "Neon Arcade CRT",
-      "back": "assets/vessels/neon-crt-back.webp",
-      "front": "assets/vessels/neon-crt-front.webp",
-      "accent": "#ffd400"
+      "id": "sig-fat-coty",
+      "name": "Rocket Fat Coty",
+      "game": "No Signal Skullz",
+      "src": "assets/heroes/sig-fat-coty.webp"
     },
     {
-      "id": "dead-signal",
-      "name": "Dead Signal Glitch",
-      "back": "assets/vessels/dead-signal-back.webp",
-      "front": "assets/vessels/dead-signal-front.webp",
-      "accent": "#00e5ff"
+      "id": "sig-toaster-van",
+      "name": "Cybertruck Toaster Van",
+      "game": "No Signal Skullz",
+      "src": "assets/heroes/sig-toaster-van.webp"
     },
     {
-      "id": "burnt-diner",
-      "name": "Burnt Diner",
-      "back": "assets/vessels/burnt-diner-back.webp",
-      "front": "assets/vessels/burnt-diner-front.webp",
-      "accent": "#ffa028"
+      "id": "sig-nitm",
+      "name": "Comedy/Tragedy Mage",
+      "game": "No Signal Skullz",
+      "src": "assets/heroes/sig-nitm.webp"
     },
     {
-      "id": "toxic-uv",
-      "name": "Toxic UV",
-      "back": "assets/vessels/toxic-uv-back.webp",
-      "front": "assets/vessels/toxic-uv-front.webp",
-      "accent": "#a2ff3a"
+      "id": "sig-blankey",
+      "name": "Yellow Blankey Rage",
+      "game": "No Signal Skullz",
+      "src": "assets/heroes/sig-blankey.webp"
     },
     {
-      "id": "retro-mint",
-      "name": "Retro Mint Therapy",
-      "back": "assets/vessels/retro-mint-back.webp",
-      "front": "assets/vessels/retro-mint-front.webp",
-      "accent": "#ffd400"
+      "id": "sig-triggered",
+      "name": "Triggered Boss",
+      "game": "No Signal Skullz",
+      "src": "assets/heroes/sig-triggered.webp"
     },
     {
-      "id": "rosegold-deluxe",
-      "name": "Rosegold Deluxe",
-      "back": "assets/vessels/rosegold-deluxe-back.webp",
-      "front": "assets/vessels/rosegold-deluxe-front.webp",
-      "accent": "#ff6eb2"
-    }
-  ],
-  "skull": [
-    {
-      "id": "chrome-skull",
-      "name": "Chrome Skull",
-      "src": "assets/skulls/chrome-skull.webp"
+      "id": "sig-burnt-toast",
+      "name": "Burnt Toast Monster",
+      "game": "No Signal Skullz",
+      "src": "assets/heroes/sig-burnt-toast.webp"
     },
     {
-      "id": "pyrite-skull",
-      "name": "Pyrite Skull",
-      "src": "assets/skulls/pyrite-skull.webp"
+      "id": "sig-toaster-bot",
+      "name": "Skull Toaster Bot",
+      "game": "No Signal Skullz",
+      "src": "assets/heroes/sig-toaster-bot.webp"
     },
     {
-      "id": "winged-skull",
+      "id": "sig-winged-skull",
       "name": "Winged Skull",
-      "src": "assets/skulls/winged-skull.webp"
+      "game": "No Signal Skullz",
+      "src": "assets/heroes/sig-winged-skull.webp"
     },
     {
-      "id": "quartz-crown",
-      "name": "Quartz Crown",
-      "src": "assets/skulls/quartz-crown.webp"
+      "id": "sig-pyrite-knight",
+      "name": "Pyrite Knight",
+      "game": "No Signal Skullz",
+      "src": "assets/heroes/sig-pyrite-knight.webp"
     },
     {
-      "id": "hematite-crown",
-      "name": "Hematite Crown",
-      "src": "assets/skulls/hematite-crown.webp"
+      "id": "sig-watcher-crt",
+      "name": "CRT Watcher",
+      "game": "No Signal Skullz",
+      "src": "assets/heroes/sig-watcher-crt.webp"
     },
     {
-      "id": "lowpoly-black",
-      "name": "Lowpoly Obsidian",
-      "src": "assets/skulls/lowpoly-black.webp"
+      "id": "crypt-toasty",
+      "name": "Crypt Mr. Toasty",
+      "game": "Toasty Crypt",
+      "src": "assets/heroes/crypt-toasty.webp"
     },
     {
-      "id": "midas-toasty",
-      "name": "Midas Toasty",
-      "src": "assets/skulls/midas-toasty.webp"
+      "id": "crypt-butter",
+      "name": "Crypt Buttered Skull",
+      "game": "Toasty Crypt",
+      "src": "assets/heroes/crypt-butter.webp"
     },
     {
-      "id": "cobalt-core",
-      "name": "Cobalt Core",
-      "src": "assets/skulls/cobalt-core.webp"
+      "id": "crypt-glitch",
+      "name": "Crypt Glitch Skull",
+      "game": "Toasty Crypt",
+      "src": "assets/heroes/crypt-glitch.webp"
     },
     {
-      "id": "crimson-cyborg",
-      "name": "Crimson Cyborg",
-      "src": "assets/skulls/crimson-cyborg.webp"
+      "id": "bros-mr-toasty",
+      "name": "Toasty Bros Hero",
+      "game": "Toasty Bros",
+      "src": "assets/heroes/bros-mr-toasty.webp"
     },
     {
-      "id": "neon-flamingo",
-      "name": "Neon Flamingo",
-      "src": "assets/skulls/neon-flamingo.webp"
-    },
-    {
-      "id": "toxic-ooze",
-      "name": "Toxic Ooze",
-      "src": "assets/skulls/toxic-ooze.webp"
-    },
-    {
-      "id": "ultraviolet-wraith",
-      "name": "Ultraviolet Wraith",
-      "src": "assets/skulls/ultraviolet-wraith.webp"
-    },
-    {
-      "id": "charred-skull",
-      "name": "Charred Relic",
-      "src": "assets/skulls/charred-skull.webp"
-    },
-    {
-      "id": "kintsugi-skull",
-      "name": "Obsidian Kintsugi",
-      "src": "assets/skulls/kintsugi-skull.webp"
-    },
-    {
-      "id": "plush-toasty",
-      "name": "Glitch Plush Toasty",
-      "src": "assets/skulls/plush-toasty.webp"
-    },
-    {
-      "id": "fat-coty",
-      "name": "Fat Coty",
-      "src": "assets/skulls/fat-coty.webp"
+      "id": "bros-grand-toaster",
+      "name": "Grand Toaster Truck",
+      "game": "Toasty Bros",
+      "src": "assets/heroes/bros-grand-toaster.webp"
     }
   ],
-  "topping": [
+  "companion": [
     {
       "id": "none",
-      "name": "No Topping",
+      "name": "Solo Run (None)",
+      "game": "Any",
       "src": null
     },
     {
-      "id": "butter-pat",
-      "name": "Melted Butter Pat",
-      "src": "assets/toppings/butter-pat.webp"
+      "id": "comp-mimic",
+      "name": "Treasure Mimic",
+      "game": "No Signal Skullz",
+      "src": "assets/companions/comp-mimic.webp"
     },
     {
-      "id": "burnt-jam",
-      "name": "Burnt Jam Drip",
-      "src": "assets/toppings/burnt-jam.webp"
+      "id": "comp-wolf",
+      "name": "Spectral Ice Wolf",
+      "game": "No Signal Skullz",
+      "src": "assets/companions/comp-wolf.webp"
     },
     {
-      "id": "pyrite-crown",
-      "name": "Pyrite Crown",
-      "src": "assets/toppings/pyrite-crown.webp"
+      "id": "comp-raccoon",
+      "name": "Trash Raccoon",
+      "game": "No Signal Skullz",
+      "src": "assets/companions/comp-raccoon.webp"
     },
     {
-      "id": "laser-eyes",
-      "name": "Laser Eyes",
-      "src": "assets/toppings/laser-eyes.webp"
+      "id": "comp-hivelet",
+      "name": "Honeycomb Skull",
+      "game": "No Signal Skullz",
+      "src": "assets/companions/comp-hivelet.webp"
     },
     {
-      "id": "dead-antenna",
-      "name": "Dead Signal Antenna",
-      "src": "assets/toppings/dead-antenna.webp"
+      "id": "comp-moonling",
+      "name": "Moonling Skull",
+      "game": "No Signal Skullz",
+      "src": "assets/companions/comp-moonling.webp"
     },
     {
-      "id": "neon-halo",
-      "name": "Neon Halo",
-      "src": "assets/toppings/neon-halo.webp"
+      "id": "comp-colacan",
+      "name": "Skull Soda Can",
+      "game": "No Signal Skullz",
+      "src": "assets/companions/comp-colacan.webp"
     },
     {
-      "id": "m1-helmet",
-      "name": "M1 Helmet",
-      "src": "assets/toppings/m1-helmet.webp"
+      "id": "comp-bomber",
+      "name": "Caution Bomber",
+      "game": "No Signal Skullz",
+      "src": "assets/companions/comp-bomber.webp"
     },
     {
-      "id": "crown-thorns",
-      "name": "Crown of Thorns",
-      "src": "assets/toppings/crown-thorns.webp"
+      "id": "comp-nugget",
+      "name": "Skull Nugget",
+      "game": "No Signal Skullz",
+      "src": "assets/companions/comp-nugget.webp"
     },
     {
-      "id": "cheeseburger",
-      "name": "Double Cheeseburger",
-      "src": "assets/toppings/cheeseburger.webp"
+      "id": "comp-crypt-pyrite",
+      "name": "Crypt Pyrite Skull",
+      "game": "Toasty Crypt",
+      "src": "assets/companions/comp-crypt-pyrite.webp"
     },
     {
-      "id": "pizza-slice",
-      "name": "Melty Pizza",
-      "src": "assets/toppings/pizza-slice.webp"
+      "id": "comp-bros-launcher",
+      "name": "Toaster Launcher",
+      "game": "Toasty Bros",
+      "src": "assets/companions/comp-bros-launcher.webp"
     },
     {
-      "id": "loaded-taco",
-      "name": "Loaded Taco",
-      "src": "assets/toppings/loaded-taco.webp"
+      "id": "comp-bros-mimic",
+      "name": "TV Mimic",
+      "game": "Toasty Bros",
+      "src": "assets/companions/comp-bros-mimic.webp"
     },
     {
-      "id": "arcade-fries",
-      "name": "Arcade Fries",
-      "src": "assets/toppings/arcade-fries.webp"
+      "id": "comp-bros-butter",
+      "name": "Golden Butter Armor",
+      "game": "Toasty Bros",
+      "src": "assets/companions/comp-bros-butter.webp"
+    }
+  ],
+  "weapon": [
+    {
+      "id": "none",
+      "name": "No Weapon (Clean)",
+      "game": "Any",
+      "src": null
     },
     {
-      "id": "starship-mars",
-      "name": "Starship Launch",
-      "src": "assets/toppings/starship-mars.webp"
+      "id": "gun-toast",
+      "name": "Double-Toast Blaster",
+      "game": "No Signal Skullz",
+      "src": "assets/weapons/gun-toast.webp"
+    },
+    {
+      "id": "gun-chicken",
+      "name": "Chicken Toaster Cannon",
+      "game": "No Signal Skullz",
+      "src": "assets/weapons/gun-chicken.webp"
+    },
+    {
+      "id": "gun-butter",
+      "name": "Double-Butter Blaster",
+      "game": "No Signal Skullz",
+      "src": "assets/weapons/gun-butter.webp"
+    },
+    {
+      "id": "gun-knife",
+      "name": "Mr. Toasty Butter Knife",
+      "game": "No Signal Skullz",
+      "src": "assets/weapons/gun-knife.webp"
+    },
+    {
+      "id": "gun-whisk",
+      "name": "Whisk Mixer Cannon",
+      "game": "No Signal Skullz",
+      "src": "assets/weapons/gun-whisk.webp"
+    },
+    {
+      "id": "gun-coil",
+      "name": "Dual-Coil Plasma Toaster",
+      "game": "No Signal Skullz",
+      "src": "assets/weapons/gun-coil.webp"
+    },
+    {
+      "id": "gun-wire",
+      "name": "Spaghetti-Wire Blaster",
+      "game": "No Signal Skullz",
+      "src": "assets/weapons/gun-wire.webp"
+    },
+    {
+      "id": "gun-cyber-rifle",
+      "name": "Cyber Neon Rifle",
+      "game": "No Signal Skullz",
+      "src": "assets/weapons/gun-cyber-rifle.webp"
+    },
+    {
+      "id": "gun-shotgun",
+      "name": "Gold-Shell Shotgun",
+      "game": "No Signal Skullz",
+      "src": "assets/weapons/gun-shotgun.webp"
+    },
+    {
+      "id": "gun-railgun",
+      "name": "Cyan Railgun",
+      "game": "No Signal Skullz",
+      "src": "assets/weapons/gun-railgun.webp"
+    },
+    {
+      "id": "gun-pulse",
+      "name": "Heavy Pulse Rifle",
+      "game": "No Signal Skullz",
+      "src": "assets/weapons/gun-pulse.webp"
     }
   ],
   "toast": [
     {
       "id": "raw",
       "name": "Raw",
-      "desc": "Fresh out of the bag"
+      "desc": "Crisp original arcade palette"
     },
     {
       "id": "light",
@@ -302,22 +364,22 @@
     {
       "id": "golden",
       "name": "Golden",
-      "desc": "Peak diner perfection + steam"
+      "desc": "Golden-hour toaster aura + steam"
     },
     {
       "id": "extra-crispy",
       "name": "Extra Crispy",
-      "desc": "Deep amber crunch + rising heat"
+      "desc": "Deep toasted amber + rising heat"
     },
     {
       "id": "burnt",
       "name": "Burnt",
-      "desc": "Charred edges + heavy smoke"
+      "desc": "Charred vignette + embers & smoke"
     },
     {
       "id": "nuclear-ash",
       "name": "Nuclear Ash",
-      "desc": "Overclocked embers + ash fallout"
+      "desc": "Overclocked embers + cyan ash"
     }
   ],
   "fx": [
@@ -349,7 +411,7 @@
     {
       "id": "neon-pulse",
       "name": "Neon Pulse",
-      "desc": "Pulsing cyan/yellow aura sweep"
+      "desc": "Pulsing cyan/magenta aura"
     }
   ]
 }
